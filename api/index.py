@@ -21,6 +21,8 @@ app = FastAPI(
     title="AI-Powered E-Commerce BI & Predictive Analytics API",
     version="1.0.0",
     description="Vercel serverless FastAPI backend for BI KPIs, ML insights, and AI Q&A.",
+    docs_url="/api/docs",
+    openapi_url="/api/openapi.json",
 )
 
 
