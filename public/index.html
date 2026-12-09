@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI E-Commerce BI &amp; Predictive Analytics Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl font-bold text-white">AI-Powered E-Commerce BI &amp; Predictive Analytics</h1>
+        <p class="text-xs text-slate-400">Star-Schema Warehouse • Sales Forecasting • Churn Risk • RFM Segmentation • AI Assistant</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="status-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">API Connected</span>
+        <a href="/api/docs" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white">Swagger API Docs</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-8">
+    <!-- KPI Row -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <p class="text-xs text-slate-400 uppercase">Total Realized Revenue</p>
+        <p id="kpi-rev" class="text-2xl font-bold text-white mt-1">--</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <p class="text-xs text-slate-400 uppercase">Gross Profit &amp; Margin</p>
+        <p id="kpi-profit" class="text-2xl font-bold text-emerald-400 mt-1">--</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <p class="text-xs text-slate-400 uppercase">Realized Orders / AOV</p>
+        <p id="kpi-orders" class="text-2xl font-bold text-sky-400 mt-1">--</p>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <p class="text-xs text-slate-400 uppercase">30-Day Sales Forecast</p>
+        <p id="kpi-forecast" class="text-2xl font-bold text-violet-400 mt-1">--</p>
+      </div>
+    </section>
+
+    <!-- Charts Row 1 -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <h2 class="text-sm font-semibold text-slate-200 mb-2">Monthly Revenue &amp; Gross Profit Trend</h2>
+        <div id="chart-monthly" class="h-80"></div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <h2 class="text-sm font-semibold text-slate-200 mb-2">30-Day Daily Revenue Forecast</h2>
+        <div id="chart-forecast" class="h-80"></div>
+      </div>
+    </section>
+
+    <!-- Charts Row 2 -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <h2 class="text-sm font-semibold text-slate-200 mb-2">RFM Customer Segments</h2>
+        <div id="chart-segments" class="h-80"></div>
+      </div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+        <h2 class="text-sm font-semibold text-slate-200 mb-2">Regional Revenue Share</h2>
+        <div id="chart-regions" class="h-80"></div>
+      </div>
+    </section>
+
+    <!-- ML Metrics & Churn Simulator -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+        <h2 class="text-base font-semibold text-white">Verified Model Evaluation Summary</h2>
+        <div id="ml-metrics-box" class="text-sm text-slate-300 space-y-2"></div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
+        <h2 class="text-base font-semibold text-white">Live Customer Churn Risk Simulator</h2>
+        <form id="churn-form" class="grid grid-cols-2 gap-3 text-sm">
+          <label class="block">
+            <span class="text-xs text-slate-400">Recency (days)</span>
+            <input id="inp-recency" type="number" value="95" min="0" class="mt-1 w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-1.5 text-white" />
+          </label>
+          <label class="block">
+            <span class="text-xs text-slate-400">Frequency (orders)</span>
+            <input id="inp-freq" type="number" value="3" min="1" class="mt-1 w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-1.5 text-white" />
+          </label>
+          <label class="block">
+            <span class="text-xs text-slate-400">Monetary ($)</span>
+            <input id="inp-monetary" type="number" value="210" min="0" class="mt-1 w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-1.5 text-white" />
+          </label>
+          <label class="block">
+            <span class="text-xs text-slate-400">Loyalty Tier</span>
+            <select id="inp-tier" class="mt-1 w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-1.5 text-white">
+              <option>Bronze</option><option>Silver</option><option>Gold</option><option>Platinum</option>
+            </select>
+          </label>
+          <button type="submit" class="col-span-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2 rounded-lg">Predict Churn Risk</button>
+        </form>
+        <div id="churn-result" class="text-sm text-slate-300"></div>
+      </div>
+    </section>
+
+    <!-- AI Business Assistant -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-semibold text-white">AI Business Assistant</h2>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <button type="button" onclick="askQuick('What is our total revenue and gross margin?')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">Total Revenue</button>
+          <button type="button" onclick="askQuick('What is the 30 day sales forecast?')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">30D Forecast</button>
+          <button type="button" onclick="askQuick('How many customers are at high churn risk?')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">Churn Risk</button>
+          <button type="button" onclick="askQuick('Show customer segments breakdown')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">Segments</button>
+          <button type="button" onclick="askQuick('Which top products sell best?')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">Top Products</button>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <input id="assistant-input" type="text" placeholder="Ask about revenue, churn, customer segments, products, payments, or forecasts..." class="flex-1 rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white" />
+        <button id="assistant-btn" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm font-medium text-white">Ask</button>
+      </div>
+      <div id="assistant-answer" class="text-sm text-slate-200 bg-slate-950/70 border border-slate-800 rounded-lg p-3 min-h-[3rem]">Ask a question above to query verified warehouse &amp; ML metrics.</div>
+      <div id="assistant-table" class="overflow-x-auto"></div>
+    </section>
+  </main>
+
+  <script>
+    const fmtUSD = (v) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(v || 0);
+    const plotLayout = {
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(0,0,0,0)',
+      font: { color: '#cbd5e1' },
+      margin: { t: 15, r: 15, b: 45, l: 55 }
+    };
+
+    async function initDashboard() {
+      const res = await fetch('/api/snapshot');
+      const snap = await res.json();
+      const k = snap.kpis;
+      document.getElementById('kpi-rev').textContent = fmtUSD(k.total_realized_revenue);
+      document.getElementById('kpi-profit').textContent = `${fmtUSD(k.total_gross_profit)} (${k.gross_margin_pct}%)`;
+      document.getElementById('kpi-orders').textContent = `${k.realized_orders.toLocaleString()} / ${fmtUSD(k.avg_order_value)}`;
+      document.getElementById('kpi-forecast').textContent = fmtUSD(snap.ml_metrics.forecasting.forecast_total_revenue);
+
+      Plotly.newPlot('chart-monthly', [
+        { x: snap.monthly_trend.map(r => r.year_month), y: snap.monthly_trend.map(r => r.monthly_revenue), name: 'Revenue', type: 'scatter', mode: 'lines+markers', line: { color: '#38bdf8' } },
+        { x: snap.monthly_trend.map(r => r.year_month), y: snap.monthly_trend.map(r => r.monthly_profit), name: 'Gross Profit', type: 'scatter', mode: 'lines+markers', line: { color: '#34d399' } }
+      ], plotLayout, { responsive: true });
+
+      Plotly.newPlot('chart-forecast', [
+        { x: snap.forecast_30d.map(r => r.forecast_date), y: snap.forecast_30d.map(r => r.predicted_revenue), name: 'Predicted Daily Revenue', type: 'scatter', mode: 'lines+markers', line: { color: '#a78bfa' } }
+      ], plotLayout, { responsive: true });
+
+      Plotly.newPlot('chart-segments', [
+        { x: snap.segments.map(s => s.segment_name), y: snap.segments.map(s => s.total_revenue), type: 'bar', marker: { color: ['#6366f1', '#10b981', '#f59e0b', '#ec4899'] } }
+      ], plotLayout, { responsive: true });
+
+      const regMap = {};
+      snap.regions.forEach(r => { regMap[r.region] = (regMap[r.region] || 0) + r.total_revenue; });
+      Plotly.newPlot('chart-regions', [
+        { labels: Object.keys(regMap), values: Object.values(regMap), type: 'pie', hole: 0.4 }
+      ], plotLayout, { responsive: true });
+
+      const fc = snap.ml_metrics.forecasting;
+      const ch = snap.ml_metrics.churn;
+      const seg = snap.ml_metrics.segmentation;
+      document.getElementById('ml-metrics-box').innerHTML = `
+        <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+          <p class="font-semibold text-sky-300">Forecasting (${fc.best_model})</p>
+          <p>MAE: ${fmtUSD(fc.models[fc.best_model].mae)} | RMSE: ${fmtUSD(fc.models[fc.best_model].rmse)} | MAPE: ${fc.models[fc.best_model].mape_pct}%</p>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+          <p class="font-semibold text-emerald-300">Customer Churn (${ch.best_model})</p>
+          <p>ROC-AUC: ${ch.models[ch.best_model].roc_auc} | PR-AUC: ${ch.models[ch.best_model].pr_auc} | F1: ${ch.models[ch.best_model].f1} | Accuracy: ${(ch.models[ch.best_model].accuracy * 100).toFixed(2)}%</p>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+          <p class="font-semibold text-amber-300">RFM Segmentation (K-Means)</p>
+          <p>Optimal Clusters: k=${seg.best_k} | Silhouette Score: ${seg.best_silhouette} | High-Risk Churn Accounts: ${ch.high_risk_customers}</p>
+        </div>
+      `;
+    }
+
+    document.getElementById('churn-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        recency_days: Number(document.getElementById('inp-recency').value),
+        frequency: Number(document.getElementById('inp-freq').value),
+        monetary: Number(document.getElementById('inp-monetary').value),
+        loyalty_tier: document.getElementById('inp-tier').value
+      };
+      const res = await fetch('/api/ml/predict-churn', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      document.getElementById('churn-result').innerHTML =
+        `<div class="p-3 rounded-lg bg-slate-950 border border-slate-800">Churn Probability: <strong class="text-white">${(out.churn_probability * 100).toFixed(1)}%</strong> — Risk Tier: <strong class="text-amber-300">${out.churn_risk_tier}</strong></div>`;
+    });
+
+    async function askQuick(q) {
+      document.getElementById('assistant-input').value = q;
+      await runAssistant();
+    }
+
+    async function runAssistant() {
+      const q = document.getElementById('assistant-input').value.trim();
+      if (!q) return;
+      const res = await fetch('/api/assistant/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q })
+      });
+      const out = await res.json();
+      document.getElementById('assistant-answer').textContent = out.answer.replaceAll('**', '');
+      const tableEl = document.getElementById('assistant-table');
+      if (out.data && out.data.length > 0) {
+        const cols = Object.keys(out.data[0]);
+        const head = cols.map(c => `<th class="px-2 py-1 text-left border-b border-slate-800 text-slate-400">${c}</th>`).join('');
+        const rows = out.data.slice(0, 10).map(r => `<tr>${cols.map(c => `<td class="px-2 py-1 border-b border-slate-900">${r[c]}</td>`).join('')}</tr>`).join('');
+        tableEl.innerHTML = `<table class="w-full text-xs text-slate-300"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+      } else {
+        tableEl.innerHTML = '';
+      }
+    }
+
+    document.getElementById('assistant-btn').addEventListener('click', runAssistant);
+    initDashboard();
+  </script>
+</body>
+</html>

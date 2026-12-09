@@ -1,0 +1,1086 @@
+{
+  "kpis": {
+    "total_orders": 17964.0,
+    "realized_orders": 16046.0,
+    "active_customers": 2486.0,
+    "total_realized_revenue": 2906670.22,
+    "total_gross_profit": 1890097.65,
+    "gross_margin_pct": 65.03,
+    "avg_order_value": 181.15,
+    "total_refunded": 249323.08
+  },
+  "monthly_trend": [
+    {
+      "year_month": "2024-06",
+      "order_count": 91,
+      "monthly_revenue": 18133.16,
+      "monthly_profit": 11985.76,
+      "prev_month_revenue": 0.0,
+      "mom_growth_pct": 0.0,
+      "cumulative_revenue": 18133.16
+    },
+    {
+      "year_month": "2024-07",
+      "order_count": 133,
+      "monthly_revenue": 24290.54,
+      "monthly_profit": 15816.12,
+      "prev_month_revenue": 18133.16,
+      "mom_growth_pct": 33.96,
+      "cumulative_revenue": 42423.7
+    },
+    {
+      "year_month": "2024-08",
+      "order_count": 131,
+      "monthly_revenue": 23412.3,
+      "monthly_profit": 15162.82,
+      "prev_month_revenue": 24290.54,
+      "mom_growth_pct": -3.62,
+      "cumulative_revenue": 65836.0
+    },
+    {
+      "year_month": "2024-09",
+      "order_count": 159,
+      "monthly_revenue": 29361.73,
+      "monthly_profit": 19089.04,
+      "prev_month_revenue": 23412.3,
+      "mom_growth_pct": 25.41,
+      "cumulative_revenue": 95197.73
+    },
+    {
+      "year_month": "2024-10",
+      "order_count": 209,
+      "monthly_revenue": 41939.47,
+      "monthly_profit": 27557.5,
+      "prev_month_revenue": 29361.73,
+      "mom_growth_pct": 42.84,
+      "cumulative_revenue": 137137.2
+    },
+    {
+      "year_month": "2024-11",
+      "order_count": 318,
+      "monthly_revenue": 52323.02,
+      "monthly_profit": 33359.36,
+      "prev_month_revenue": 41939.47,
+      "mom_growth_pct": 24.76,
+      "cumulative_revenue": 189460.22
+    },
+    {
+      "year_month": "2024-12",
+      "order_count": 355,
+      "monthly_revenue": 65639.53,
+      "monthly_profit": 41594.06,
+      "prev_month_revenue": 52323.02,
+      "mom_growth_pct": 25.45,
+      "cumulative_revenue": 255099.75
+    },
+    {
+      "year_month": "2025-01",
+      "order_count": 345,
+      "monthly_revenue": 60439.08,
+      "monthly_profit": 39484.76,
+      "prev_month_revenue": 65639.53,
+      "mom_growth_pct": -7.92,
+      "cumulative_revenue": 315538.83
+    },
+    {
+      "year_month": "2025-02",
+      "order_count": 291,
+      "monthly_revenue": 52946.38,
+      "monthly_profit": 34748.38,
+      "prev_month_revenue": 60439.08,
+      "mom_growth_pct": -12.4,
+      "cumulative_revenue": 368485.21
+    },
+    {
+      "year_month": "2025-03",
+      "order_count": 381,
+      "monthly_revenue": 72275.39,
+      "monthly_profit": 47469.21,
+      "prev_month_revenue": 52946.38,
+      "mom_growth_pct": 36.51,
+      "cumulative_revenue": 440760.6
+    },
+    {
+      "year_month": "2025-04",
+      "order_count": 323,
+      "monthly_revenue": 60663.36,
+      "monthly_profit": 39758.57,
+      "prev_month_revenue": 72275.39,
+      "mom_growth_pct": -16.07,
+      "cumulative_revenue": 501423.96
+    },
+    {
+      "year_month": "2025-05",
+      "order_count": 360,
+      "monthly_revenue": 63654.35,
+      "monthly_profit": 41840.38,
+      "prev_month_revenue": 60663.36,
+      "mom_growth_pct": 4.93,
+      "cumulative_revenue": 565078.31
+    },
+    {
+      "year_month": "2025-06",
+      "order_count": 336,
+      "monthly_revenue": 57421.67,
+      "monthly_profit": 37654.99,
+      "prev_month_revenue": 63654.35,
+      "mom_growth_pct": -9.79,
+      "cumulative_revenue": 622499.98
+    },
+    {
+      "year_month": "2025-07",
+      "order_count": 487,
+      "monthly_revenue": 88823.36,
+      "monthly_profit": 58044.61,
+      "prev_month_revenue": 57421.67,
+      "mom_growth_pct": 54.69,
+      "cumulative_revenue": 711323.34
+    },
+    {
+      "year_month": "2025-08",
+      "order_count": 512,
+      "monthly_revenue": 95181.88,
+      "monthly_profit": 62162.48,
+      "prev_month_revenue": 88823.36,
+      "mom_growth_pct": 7.16,
+      "cumulative_revenue": 806505.22
+    },
+    {
+      "year_month": "2025-09",
+      "order_count": 521,
+      "monthly_revenue": 100017.22,
+      "monthly_profit": 65523.64,
+      "prev_month_revenue": 95181.88,
+      "mom_growth_pct": 5.08,
+      "cumulative_revenue": 906522.44
+    },
+    {
+      "year_month": "2025-10",
+      "order_count": 627,
+      "monthly_revenue": 116711.48,
+      "monthly_profit": 76691.25,
+      "prev_month_revenue": 100017.22,
+      "mom_growth_pct": 16.69,
+      "cumulative_revenue": 1023233.92
+    },
+    {
+      "year_month": "2025-11",
+      "order_count": 811,
+      "monthly_revenue": 142215.57,
+      "monthly_profit": 90064.84,
+      "prev_month_revenue": 116711.48,
+      "mom_growth_pct": 21.85,
+      "cumulative_revenue": 1165449.49
+    },
+    {
+      "year_month": "2025-12",
+      "order_count": 910,
+      "monthly_revenue": 157732.02,
+      "monthly_profit": 100230.7,
+      "prev_month_revenue": 142215.57,
+      "mom_growth_pct": 10.91,
+      "cumulative_revenue": 1323181.51
+    },
+    {
+      "year_month": "2026-01",
+      "order_count": 779,
+      "monthly_revenue": 141452.71,
+      "monthly_profit": 92711.83,
+      "prev_month_revenue": 157732.02,
+      "mom_growth_pct": -10.32,
+      "cumulative_revenue": 1464634.22
+    },
+    {
+      "year_month": "2026-02",
+      "order_count": 627,
+      "monthly_revenue": 112651.3,
+      "monthly_profit": 73967.48,
+      "prev_month_revenue": 141452.71,
+      "mom_growth_pct": -20.36,
+      "cumulative_revenue": 1577285.52
+    },
+    {
+      "year_month": "2026-03",
+      "order_count": 713,
+      "monthly_revenue": 128419.64,
+      "monthly_profit": 84073.54,
+      "prev_month_revenue": 112651.3,
+      "mom_growth_pct": 14.0,
+      "cumulative_revenue": 1705705.16
+    },
+    {
+      "year_month": "2026-04",
+      "order_count": 684,
+      "monthly_revenue": 126300.0,
+      "monthly_profit": 82569.91,
+      "prev_month_revenue": 128419.64,
+      "mom_growth_pct": -1.65,
+      "cumulative_revenue": 1832005.16
+    },
+    {
+      "year_month": "2026-05",
+      "order_count": 671,
+      "monthly_revenue": 125591.69,
+      "monthly_profit": 81920.75,
+      "prev_month_revenue": 126300.0,
+      "mom_growth_pct": -0.56,
+      "cumulative_revenue": 1957596.85
+    },
+    {
+      "year_month": "2026-06",
+      "order_count": 736,
+      "monthly_revenue": 140663.4,
+      "monthly_profit": 91901.59,
+      "prev_month_revenue": 125591.69,
+      "mom_growth_pct": 12.0,
+      "cumulative_revenue": 2098260.25
+    },
+    {
+      "year_month": "2026-07",
+      "order_count": 853,
+      "monthly_revenue": 153741.92,
+      "monthly_profit": 100534.52,
+      "prev_month_revenue": 140663.4,
+      "mom_growth_pct": 9.3,
+      "cumulative_revenue": 2252002.17
+    },
+    {
+      "year_month": "2026-08",
+      "order_count": 953,
+      "monthly_revenue": 180369.61,
+      "monthly_profit": 117648.94,
+      "prev_month_revenue": 153741.92,
+      "mom_growth_pct": 17.32,
+      "cumulative_revenue": 2432371.78
+    },
+    {
+      "year_month": "2026-09",
+      "order_count": 1023,
+      "monthly_revenue": 181849.75,
+      "monthly_profit": 118479.62,
+      "prev_month_revenue": 180369.61,
+      "mom_growth_pct": 0.82,
+      "cumulative_revenue": 2614221.53
+    },
+    {
+      "year_month": "2026-10",
+      "order_count": 750,
+      "monthly_revenue": 131522.75,
+      "monthly_profit": 86236.06,
+      "prev_month_revenue": 181849.75,
+      "mom_growth_pct": -27.68,
+      "cumulative_revenue": 2745744.28
+    },
+    {
+      "year_month": "2026-11",
+      "order_count": 957,
+      "monthly_revenue": 160925.94,
+      "monthly_profit": 101814.94,
+      "prev_month_revenue": 131522.75,
+      "mom_growth_pct": 22.36,
+      "cumulative_revenue": 2906670.22
+    }
+  ],
+  "top_products": [
+    {
+      "category": "Home & Kitchen",
+      "product_name": "Robot Vacuum v5",
+      "units_sold": 950.0,
+      "total_revenue": 306498.94,
+      "total_profit": 190925.86
+    },
+    {
+      "category": "Home & Kitchen",
+      "product_name": "Espresso Machine v1",
+      "units_sold": 892.0,
+      "total_revenue": 218637.33,
+      "total_profit": 137012.72
+    },
+    {
+      "category": "Electronics",
+      "product_name": "Smart Watch v1",
+      "units_sold": 1000.0,
+      "total_revenue": 216407.61,
+      "total_profit": 140014.47
+    },
+    {
+      "category": "Electronics",
+      "product_name": "Smart Watch v3",
+      "units_sold": 950.0,
+      "total_revenue": 207048.51,
+      "total_profit": 134056.28
+    },
+    {
+      "category": "Electronics",
+      "product_name": "Smart Watch v2",
+      "units_sold": 994.0,
+      "total_revenue": 202713.35,
+      "total_profit": 131051.39
+    },
+    {
+      "category": "Electronics",
+      "product_name": "Smart Watch v5",
+      "units_sold": 963.0,
+      "total_revenue": 200846.93,
+      "total_profit": 130709.62
+    },
+    {
+      "category": "Electronics",
+      "product_name": "Smart Watch v4",
+      "units_sold": 968.0,
+      "total_revenue": 196496.88,
+      "total_profit": 127625.61
+    },
+    {
+      "category": "Sports & Outdoors",
+      "product_name": "Adjustable Dumbbells v2",
+      "units_sold": 962.0,
+      "total_revenue": 157701.42,
+      "total_profit": 100713.03
+    },
+    {
+      "category": "Sports & Outdoors",
+      "product_name": "Camping Tent 2P v4",
+      "units_sold": 921.0,
+      "total_revenue": 137052.37,
+      "total_profit": 88694.33
+    },
+    {
+      "category": "Home & Kitchen",
+      "product_name": "Air Fryer Pro v2",
+      "units_sold": 979.0,
+      "total_revenue": 113906.91,
+      "total_profit": 73209.6
+    },
+    {
+      "category": "Apparel",
+      "product_name": "Athletic Sneakers v4",
+      "units_sold": 933.0,
+      "total_revenue": 92016.09,
+      "total_profit": 61049.38
+    },
+    {
+      "category": "Apparel",
+      "product_name": "Merino Wool Sweater v2",
+      "units_sold": 975.0,
+      "total_revenue": 84243.75,
+      "total_profit": 55260.34
+    },
+    {
+      "category": "Beauty & Personal Care",
+      "product_name": "Ionic Hair Dryer v3",
+      "units_sold": 1000.0,
+      "total_revenue": 81314.25,
+      "total_profit": 53817.48
+    },
+    {
+      "category": "Apparel",
+      "product_name": "Running Jacket v1",
+      "units_sold": 978.0,
+      "total_revenue": 67923.22,
+      "total_profit": 45679.44
+    },
+    {
+      "category": "Beauty & Personal Care",
+      "product_name": "Electric Toothbrush v5",
+      "units_sold": 970.0,
+      "total_revenue": 64754.72,
+      "total_profit": 44127.9
+    }
+  ],
+  "regions": [
+    {
+      "region": "Asia-Pacific",
+      "loyalty_tier": "Silver",
+      "ordering_customers": 157,
+      "total_orders": 961,
+      "total_revenue": 175076.34,
+      "revenue_share_pct": 6.02,
+      "tier_rank_in_region": 1
+    },
+    {
+      "region": "Asia-Pacific",
+      "loyalty_tier": "Gold",
+      "ordering_customers": 90,
+      "total_orders": 895,
+      "total_revenue": 168130.51,
+      "revenue_share_pct": 5.78,
+      "tier_rank_in_region": 2
+    },
+    {
+      "region": "Asia-Pacific",
+      "loyalty_tier": "Bronze",
+      "ordering_customers": 215,
+      "total_orders": 892,
+      "total_revenue": 165574.02,
+      "revenue_share_pct": 5.7,
+      "tier_rank_in_region": 3
+    },
+    {
+      "region": "Asia-Pacific",
+      "loyalty_tier": "Platinum",
+      "ordering_customers": 36,
+      "total_orders": 528,
+      "total_revenue": 86965.85,
+      "revenue_share_pct": 2.99,
+      "tier_rank_in_region": 4
+    },
+    {
+      "region": "Europe",
+      "loyalty_tier": "Silver",
+      "ordering_customers": 213,
+      "total_orders": 1407,
+      "total_revenue": 251298.82,
+      "revenue_share_pct": 8.65,
+      "tier_rank_in_region": 1
+    },
+    {
+      "region": "Europe",
+      "loyalty_tier": "Bronze",
+      "ordering_customers": 313,
+      "total_orders": 1285,
+      "total_revenue": 241298.21,
+      "revenue_share_pct": 8.3,
+      "tier_rank_in_region": 2
+    },
+    {
+      "region": "Europe",
+      "loyalty_tier": "Gold",
+      "ordering_customers": 107,
+      "total_orders": 1066,
+      "total_revenue": 199921.71,
+      "revenue_share_pct": 6.88,
+      "tier_rank_in_region": 3
+    },
+    {
+      "region": "Europe",
+      "loyalty_tier": "Platinum",
+      "ordering_customers": 43,
+      "total_orders": 617,
+      "total_revenue": 109512.54,
+      "revenue_share_pct": 3.77,
+      "tier_rank_in_region": 4
+    },
+    {
+      "region": "Latin America",
+      "loyalty_tier": "Silver",
+      "ordering_customers": 77,
+      "total_orders": 543,
+      "total_revenue": 96162.65,
+      "revenue_share_pct": 3.31,
+      "tier_rank_in_region": 1
+    },
+    {
+      "region": "Latin America",
+      "loyalty_tier": "Bronze",
+      "ordering_customers": 117,
+      "total_orders": 477,
+      "total_revenue": 89635.73,
+      "revenue_share_pct": 3.08,
+      "tier_rank_in_region": 2
+    },
+    {
+      "region": "Latin America",
+      "loyalty_tier": "Gold",
+      "ordering_customers": 43,
+      "total_orders": 417,
+      "total_revenue": 74031.82,
+      "revenue_share_pct": 2.55,
+      "tier_rank_in_region": 3
+    },
+    {
+      "region": "Latin America",
+      "loyalty_tier": "Platinum",
+      "ordering_customers": 16,
+      "total_orders": 224,
+      "total_revenue": 37596.85,
+      "revenue_share_pct": 1.29,
+      "tier_rank_in_region": 4
+    },
+    {
+      "region": "North America",
+      "loyalty_tier": "Silver",
+      "ordering_customers": 319,
+      "total_orders": 2084,
+      "total_revenue": 375296.36,
+      "revenue_share_pct": 12.91,
+      "tier_rank_in_region": 1
+    },
+    {
+      "region": "North America",
+      "loyalty_tier": "Bronze",
+      "ordering_customers": 474,
+      "total_orders": 1827,
+      "total_revenue": 351625.56,
+      "revenue_share_pct": 12.1,
+      "tier_rank_in_region": 2
+    },
+    {
+      "region": "North America",
+      "loyalty_tier": "Gold",
+      "ordering_customers": 179,
+      "total_orders": 1759,
+      "total_revenue": 301805.89,
+      "revenue_share_pct": 10.38,
+      "tier_rank_in_region": 3
+    },
+    {
+      "region": "North America",
+      "loyalty_tier": "Platinum",
+      "ordering_customers": 76,
+      "total_orders": 1064,
+      "total_revenue": 182737.36,
+      "revenue_share_pct": 6.29,
+      "tier_rank_in_region": 4
+    }
+  ],
+  "payment_methods": [
+    {
+      "payment_method": "Credit Card",
+      "total_transactions": 7409,
+      "total_amount_paid": 1333177.72,
+      "total_processing_fees": 38662.47,
+      "total_refunded": 97910.75,
+      "failure_rate_pct": 3.25,
+      "refund_rate_pct": 6.9
+    },
+    {
+      "payment_method": "Debit Card",
+      "total_transactions": 3597,
+      "total_amount_paid": 645536.87,
+      "total_processing_fees": 9683.05,
+      "total_refunded": 52877.9,
+      "failure_rate_pct": 3.22,
+      "refund_rate_pct": 7.48
+    },
+    {
+      "payment_method": "PayPal",
+      "total_transactions": 3269,
+      "total_amount_paid": 594282.59,
+      "total_processing_fees": 19016.81,
+      "total_refunded": 41917.9,
+      "failure_rate_pct": 3.52,
+      "refund_rate_pct": 7.59
+    },
+    {
+      "payment_method": "Apple Pay",
+      "total_transactions": 1773,
+      "total_amount_paid": 321016.63,
+      "total_processing_fees": 8025.64,
+      "total_refunded": 30899.23,
+      "failure_rate_pct": 3.72,
+      "refund_rate_pct": 8.23
+    },
+    {
+      "payment_method": "Bank Transfer",
+      "total_transactions": 943,
+      "total_amount_paid": 155349.05,
+      "total_processing_fees": 1242.85,
+      "total_refunded": 14205.37,
+      "failure_rate_pct": 3.39,
+      "refund_rate_pct": 8.27
+    },
+    {
+      "payment_method": "BNPL",
+      "total_transactions": 883,
+      "total_amount_paid": 149401.7,
+      "total_processing_fees": 5976.09,
+      "total_refunded": 9383.34,
+      "failure_rate_pct": 3.96,
+      "refund_rate_pct": 5.66
+    },
+    {
+      "payment_method": "Unknown",
+      "total_transactions": 90,
+      "total_amount_paid": 18294.22,
+      "total_processing_fees": 461.84,
+      "total_refunded": 2128.59,
+      "failure_rate_pct": 2.22,
+      "refund_rate_pct": 10.0
+    }
+  ],
+  "ml_metrics": {
+    "forecasting": {
+      "best_model": "RidgeRegression",
+      "test_days": 60,
+      "horizon_days": 30,
+      "models": {
+        "SeasonalNaive7d": {
+          "mae": 1422.75,
+          "rmse": 1878.98,
+          "mape_pct": 34.39,
+          "r2": -0.884
+        },
+        "RidgeRegression": {
+          "mae": 1231.12,
+          "rmse": 1519.82,
+          "mape_pct": 33.52,
+          "r2": -0.2326
+        },
+        "RandomForestRegressor": {
+          "mae": 1635.49,
+          "rmse": 1947.15,
+          "mape_pct": 44.33,
+          "r2": -1.0232
+        },
+        "XGBRegressor": {
+          "mae": 1666.62,
+          "rmse": 2039.67,
+          "mape_pct": 44.92,
+          "r2": -1.22
+        }
+      },
+      "forecast_total_revenue": 190527.46,
+      "forecast_avg_daily_revenue": 6350.92
+    },
+    "churn": {
+      "best_model": "RandomForestClassifier",
+      "cutoff_date": "2026-09-01",
+      "cohort_size": 2394,
+      "cohort_churn_rate_pct": 48.16,
+      "models": {
+        "LogisticRegression": {
+          "accuracy": 0.7223,
+          "precision": 0.7227,
+          "recall": 0.6883,
+          "f1": 0.7051,
+          "roc_auc": 0.7985,
+          "pr_auc": 0.8178
+        },
+        "RandomForestClassifier": {
+          "accuracy": 0.7453,
+          "precision": 0.7261,
+          "recall": 0.7576,
+          "f1": 0.7415,
+          "roc_auc": 0.8158,
+          "pr_auc": 0.8439
+        },
+        "XGBClassifier": {
+          "accuracy": 0.7307,
+          "precision": 0.7318,
+          "recall": 0.697,
+          "f1": 0.714,
+          "roc_auc": 0.8026,
+          "pr_auc": 0.8352
+        }
+      },
+      "scored_customers": 2486,
+      "high_risk_customers": 616
+    },
+    "segmentation": {
+      "best_k": 3,
+      "best_silhouette": 0.3291,
+      "k_selection_metrics": [
+        {
+          "k": 3,
+          "inertia": 2871.52,
+          "silhouette": 0.3291
+        },
+        {
+          "k": 4,
+          "inertia": 2346.58,
+          "silhouette": 0.3284
+        },
+        {
+          "k": 5,
+          "inertia": 1914.1,
+          "silhouette": 0.3061
+        },
+        {
+          "k": 6,
+          "inertia": 1678.49,
+          "silhouette": 0.2864
+        },
+        {
+          "k": 7,
+          "inertia": 1530.57,
+          "silhouette": 0.2615
+        }
+      ],
+      "segment_profiles": [
+        {
+          "segment_name": "Champions",
+          "customers": 800,
+          "avg_recency_days": 24.47,
+          "avg_frequency": 10.45,
+          "avg_monetary": 1936.66,
+          "total_revenue": 1549330.25
+        },
+        {
+          "segment_name": "Loyal Regulars",
+          "customers": 1135,
+          "avg_recency_days": 154.13,
+          "avg_frequency": 5.66,
+          "avg_monetary": 1052.59,
+          "total_revenue": 1194693.56
+        },
+        {
+          "segment_name": "Potential Loyalists",
+          "customers": 540,
+          "avg_recency_days": 273.5,
+          "avg_frequency": 2.32,
+          "avg_monetary": 301.2,
+          "total_revenue": 162646.41
+        }
+      ]
+    }
+  },
+  "forecast_30d": [
+    {
+      "forecast_date": "2026-12-01",
+      "predicted_revenue": 5590.17
+    },
+    {
+      "forecast_date": "2026-12-02",
+      "predicted_revenue": 5620.91
+    },
+    {
+      "forecast_date": "2026-12-03",
+      "predicted_revenue": 5881.55
+    },
+    {
+      "forecast_date": "2026-12-04",
+      "predicted_revenue": 6035.08
+    },
+    {
+      "forecast_date": "2026-12-05",
+      "predicted_revenue": 6145.36
+    },
+    {
+      "forecast_date": "2026-12-06",
+      "predicted_revenue": 6172.67
+    },
+    {
+      "forecast_date": "2026-12-07",
+      "predicted_revenue": 5713.13
+    },
+    {
+      "forecast_date": "2026-12-08",
+      "predicted_revenue": 5851.66
+    },
+    {
+      "forecast_date": "2026-12-09",
+      "predicted_revenue": 6069.72
+    },
+    {
+      "forecast_date": "2026-12-10",
+      "predicted_revenue": 6107.9
+    },
+    {
+      "forecast_date": "2026-12-11",
+      "predicted_revenue": 6269.25
+    },
+    {
+      "forecast_date": "2026-12-12",
+      "predicted_revenue": 6467.27
+    },
+    {
+      "forecast_date": "2026-12-13",
+      "predicted_revenue": 6414.2
+    },
+    {
+      "forecast_date": "2026-12-14",
+      "predicted_revenue": 6202.71
+    },
+    {
+      "forecast_date": "2026-12-15",
+      "predicted_revenue": 6318.76
+    },
+    {
+      "forecast_date": "2026-12-16",
+      "predicted_revenue": 6299.57
+    },
+    {
+      "forecast_date": "2026-12-17",
+      "predicted_revenue": 6423.97
+    },
+    {
+      "forecast_date": "2026-12-18",
+      "predicted_revenue": 6397.01
+    },
+    {
+      "forecast_date": "2026-12-19",
+      "predicted_revenue": 6618.26
+    },
+    {
+      "forecast_date": "2026-12-20",
+      "predicted_revenue": 6878.55
+    },
+    {
+      "forecast_date": "2026-12-21",
+      "predicted_revenue": 6624.87
+    },
+    {
+      "forecast_date": "2026-12-22",
+      "predicted_revenue": 6539.79
+    },
+    {
+      "forecast_date": "2026-12-23",
+      "predicted_revenue": 6533.03
+    },
+    {
+      "forecast_date": "2026-12-24",
+      "predicted_revenue": 6651.4
+    },
+    {
+      "forecast_date": "2026-12-25",
+      "predicted_revenue": 6517.11
+    },
+    {
+      "forecast_date": "2026-12-26",
+      "predicted_revenue": 6828.95
+    },
+    {
+      "forecast_date": "2026-12-27",
+      "predicted_revenue": 7043.54
+    },
+    {
+      "forecast_date": "2026-12-28",
+      "predicted_revenue": 6892.44
+    },
+    {
+      "forecast_date": "2026-12-29",
+      "predicted_revenue": 6692.61
+    },
+    {
+      "forecast_date": "2026-12-30",
+      "predicted_revenue": 6726.02
+    }
+  ],
+  "churn_summary": {
+    "total_scored": 2486,
+    "tier_counts": {
+      "Medium": 1026,
+      "Low": 844,
+      "High": 616
+    },
+    "high_risk_customers": [
+      {
+        "customer_id": "CUST-00388",
+        "region": "Latin America",
+        "loyalty_tier": "Bronze",
+        "recency_days": 95,
+        "frequency": 5,
+        "monetary": 489.58,
+        "churn_probability": 0.969,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-00648",
+        "region": "Europe",
+        "loyalty_tier": "Bronze",
+        "recency_days": 138,
+        "frequency": 5,
+        "monetary": 425.34,
+        "churn_probability": 0.968,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-01451",
+        "region": "Asia-Pacific",
+        "loyalty_tier": "Bronze",
+        "recency_days": 135,
+        "frequency": 4,
+        "monetary": 481.83,
+        "churn_probability": 0.966,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-02109",
+        "region": "North America",
+        "loyalty_tier": "Bronze",
+        "recency_days": 142,
+        "frequency": 2,
+        "monetary": 69.09,
+        "churn_probability": 0.966,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-02323",
+        "region": "North America",
+        "loyalty_tier": "Bronze",
+        "recency_days": 155,
+        "frequency": 5,
+        "monetary": 251.27,
+        "churn_probability": 0.966,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-02140",
+        "region": "Asia-Pacific",
+        "loyalty_tier": "Bronze",
+        "recency_days": 132,
+        "frequency": 7,
+        "monetary": 1099.73,
+        "churn_probability": 0.965,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-01873",
+        "region": "Latin America",
+        "loyalty_tier": "Bronze",
+        "recency_days": 229,
+        "frequency": 4,
+        "monetary": 499.32,
+        "churn_probability": 0.963,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-00897",
+        "region": "North America",
+        "loyalty_tier": "Bronze",
+        "recency_days": 170,
+        "frequency": 5,
+        "monetary": 1058.84,
+        "churn_probability": 0.963,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-01777",
+        "region": "Asia-Pacific",
+        "loyalty_tier": "Bronze",
+        "recency_days": 152,
+        "frequency": 6,
+        "monetary": 590.43,
+        "churn_probability": 0.963,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-00379",
+        "region": "North America",
+        "loyalty_tier": "Bronze",
+        "recency_days": 130,
+        "frequency": 4,
+        "monetary": 405.35,
+        "churn_probability": 0.962,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-01692",
+        "region": "Latin America",
+        "loyalty_tier": "Bronze",
+        "recency_days": 185,
+        "frequency": 3,
+        "monetary": 106.25,
+        "churn_probability": 0.962,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-00588",
+        "region": "North America",
+        "loyalty_tier": "Bronze",
+        "recency_days": 99,
+        "frequency": 3,
+        "monetary": 123.16,
+        "churn_probability": 0.961,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-01482",
+        "region": "North America",
+        "loyalty_tier": "Silver",
+        "recency_days": 124,
+        "frequency": 6,
+        "monetary": 245.09,
+        "churn_probability": 0.96,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-01978",
+        "region": "Latin America",
+        "loyalty_tier": "Bronze",
+        "recency_days": 344,
+        "frequency": 5,
+        "monetary": 311.31,
+        "churn_probability": 0.96,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-00985",
+        "region": "North America",
+        "loyalty_tier": "Silver",
+        "recency_days": 160,
+        "frequency": 5,
+        "monetary": 269.76,
+        "churn_probability": 0.96,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-00552",
+        "region": "North America",
+        "loyalty_tier": "Bronze",
+        "recency_days": 106,
+        "frequency": 4,
+        "monetary": 246.34,
+        "churn_probability": 0.959,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-01015",
+        "region": "North America",
+        "loyalty_tier": "Bronze",
+        "recency_days": 211,
+        "frequency": 3,
+        "monetary": 183.6,
+        "churn_probability": 0.959,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-00157",
+        "region": "North America",
+        "loyalty_tier": "Bronze",
+        "recency_days": 341,
+        "frequency": 3,
+        "monetary": 281.77,
+        "churn_probability": 0.958,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-01207",
+        "region": "Europe",
+        "loyalty_tier": "Bronze",
+        "recency_days": 252,
+        "frequency": 3,
+        "monetary": 81.8,
+        "churn_probability": 0.958,
+        "churn_risk_tier": "High"
+      },
+      {
+        "customer_id": "CUST-00534",
+        "region": "Europe",
+        "loyalty_tier": "Bronze",
+        "recency_days": 169,
+        "frequency": 5,
+        "monetary": 584.06,
+        "churn_probability": 0.958,
+        "churn_risk_tier": "High"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "segment_name": "Champions",
+      "customers": 800,
+      "avg_recency_days": 24.47,
+      "avg_frequency": 10.45,
+      "avg_monetary": 1936.66,
+      "total_revenue": 1549330.25
+    },
+    {
+      "segment_name": "Loyal Regulars",
+      "customers": 1135,
+      "avg_recency_days": 154.13,
+      "avg_frequency": 5.66,
+      "avg_monetary": 1052.59,
+      "total_revenue": 1194693.56
+    },
+    {
+      "segment_name": "Potential Loyalists",
+      "customers": 540,
+      "avg_recency_days": 273.5,
+      "avg_frequency": 2.32,
+      "avg_monetary": 301.2,
+      "total_revenue": 162646.41
+    }
+  ]
+}
