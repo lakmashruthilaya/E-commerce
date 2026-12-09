@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & Secrets
+.env
+.env.local
+
+# Data & Large Artifacts
+data/raw/*.csv
+data/raw/*.parquet
+data/processed/*.csv
+data/processed/*.parquet
+data/exports/*.csv
+data/exports/*.parquet
+data/warehouse.duckdb
+
+# Model Binaries & Logs
+models/artifacts/*.joblib
+models/artifacts/*.pkl
+models/artifacts/*.json
+models/reports/*.png
+models/reports/*.json
+models/reports/**/*.png
+models/reports/**/*.json
+logs/*.log*
+
+# Power BI & Notebooks
+powerbi/*.pbix
+.ipynb_checkpoints/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
