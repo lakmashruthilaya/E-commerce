@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS DIM_PRODUCT (
     unit_cost       NUMBER(12, 2) NOT NULL,
     unit_price      NUMBER(12, 2) NOT NULL,
     unit_margin     NUMBER(12, 2) NOT NULL,
-    unit_margin_pct NUMBER(8, 4) NOT NULL
+    unit_margin_pct NUMBER(8, 4) NOT NULL,
+    stock_qty       INTEGER NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS DIM_DATE (

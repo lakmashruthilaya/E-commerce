@@ -10,7 +10,7 @@ import matplotlib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.pipeline import Pipeline
@@ -33,12 +33,17 @@ FORECAST_FEATURE_COLS = [
     "day_of_year",
     "is_weekend",
     "is_q4_holiday",
+    "sin_dow",
+    "cos_dow",
+    "sin_annual",
+    "cos_annual",
     "time_idx",
     "lag_1",
     "lag_7",
     "lag_14",
     "lag_28",
     "rolling_mean_7",
+    "rolling_mean_14",
     "rolling_mean_30",
     "rolling_std_7",
 ]
@@ -67,8 +72,9 @@ def _forecast_future_days(
     model: Any,
     history_df: pd.DataFrame,
     horizon_days: int,
+    residual_std: float,
 ) -> pd.DataFrame:
-    """Recursively predict daily revenue for ``horizon_days`` beyond observed history."""
+    """Recursively predict daily revenue with empirical 95% confidence bounds."""
     working = history_df[["order_date", "daily_revenue"]].copy()
     working["order_date"] = pd.to_datetime(working["order_date"]).dt.normalize()
     last_date = working["order_date"].max()
@@ -84,10 +90,16 @@ def _forecast_future_days(
         X_next = feat_df.iloc[[-1]][FORECAST_FEATURE_COLS].fillna(0.0)
         pred_val = max(0.0, float(model.predict(X_next)[0]))
         working.loc[working.index[-1], "daily_revenue"] = pred_val
+
+        # Widen prediction uncertainty smoothly across the multi-step horizon
+        horizon_scale = np.sqrt(1.0 + (step - 1) / 14.0)
+        half_width_95 = 1.96 * residual_std * horizon_scale
         predictions.append(
             {
                 "forecast_date": str(next_date.date()),
                 "predicted_revenue": round(pred_val, 2),
+                "lower_95": round(max(0.0, pred_val - half_width_95), 2),
+                "upper_95": round(pred_val + half_width_95, 2),
             }
         )
 
@@ -126,23 +138,30 @@ def train_and_evaluate_forecasting(
 
     candidates: dict[str, Any] = {
         "RidgeRegression": Pipeline(
-            [("scaler", StandardScaler()), ("model", Ridge(alpha=10.0))]
+            [("scaler", StandardScaler()), ("model", Ridge(alpha=50.0))]
+        ),
+        "GradientBoostingRegressor": GradientBoostingRegressor(
+            n_estimators=180,
+            max_depth=3,
+            learning_rate=0.04,
+            subsample=0.85,
+            random_state=settings.ml.random_seed,
         ),
         "RandomForestRegressor": RandomForestRegressor(
-            n_estimators=200, max_depth=10, random_state=settings.ml.random_seed, n_jobs=1
+            n_estimators=220, max_depth=8, random_state=settings.ml.random_seed, n_jobs=1
         ),
         "XGBRegressor": XGBRegressor(
-            n_estimators=250,
-            max_depth=5,
-            learning_rate=0.05,
+            n_estimators=220,
+            max_depth=4,
+            learning_rate=0.04,
             subsample=0.85,
             colsample_bytree=0.85,
+            reg_lambda=5.0,
             random_state=settings.ml.random_seed,
             n_jobs=1,
         ),
     }
 
-    # Seasonal naive (7-day lag) baseline
     naive_pred = test_df["lag_7"].to_numpy()
     results: dict[str, dict[str, float]] = {
         "SeasonalNaive7d": _regression_metrics(y_test, naive_pred)
@@ -157,17 +176,39 @@ def train_and_evaluate_forecasting(
 
     best_name = min(candidates.keys(), key=lambda k: results[k]["rmse"])
     best_estimator = candidates[best_name]
+    best_test_preds = test_predictions[best_name]
+    residual_std = float(np.std(y_test - best_test_preds, ddof=1)) if len(y_test) > 1 else 0.0
+
+    # Save Actual vs Predicted test backtest rows
+    backtest_df = pd.DataFrame(
+        {
+            "order_date": pd.to_datetime(test_df["order_date"]).dt.strftime("%Y-%m-%d"),
+            "actual_revenue": np.round(y_test, 2),
+            "predicted_revenue": np.round(best_test_preds, 2),
+            "error": np.round(y_test - best_test_preds, 2),
+        }
+    )
+    backtest_csv_path = save_dataframe(backtest_df, rpt_dir / "forecast_backtest.csv")
+
     # Refit best model on all historical rows before forward projection
     best_estimator.fit(model_df[FORECAST_FEATURE_COLS], model_df["daily_revenue"].to_numpy())
 
     art_dir.mkdir(parents=True, exist_ok=True)
     model_path = art_dir / "sales_forecast_model.joblib"
-    joblib.dump({"model": best_estimator, "model_name": best_name, "features": FORECAST_FEATURE_COLS}, model_path)
+    joblib.dump(
+        {
+            "model": best_estimator,
+            "model_name": best_name,
+            "features": FORECAST_FEATURE_COLS,
+            "residual_std": residual_std,
+        },
+        model_path,
+    )
 
-    forecast_df = _forecast_future_days(best_estimator, daily_df, horizon)
+    forecast_df = _forecast_future_days(best_estimator, daily_df, horizon, residual_std)
     forecast_csv_path = save_dataframe(forecast_df, rpt_dir / "forecast_30d.csv")
 
-    # Plot test-set comparison + forward forecast
+    # Diagnostic plot with confidence interval band
     ml_plot_dir = rpt_dir / "ml"
     ml_plot_dir.mkdir(parents=True, exist_ok=True)
     plot_path = ml_plot_dir / "sales_forecast_evaluation.png"
@@ -176,17 +217,26 @@ def train_and_evaluate_forecasting(
     ax.plot(test_df["order_date"], y_test, label="Actual Test Revenue", color="#111827", linewidth=2)
     ax.plot(
         test_df["order_date"],
-        test_predictions[best_name],
+        best_test_preds,
         label=f"{best_name} (Test RMSE=${results[best_name]['rmse']:,.0f})",
         color="#2563eb",
         linestyle="--",
     )
+    fc_dates = pd.to_datetime(forecast_df["forecast_date"])
     ax.plot(
-        pd.to_datetime(forecast_df["forecast_date"]),
+        fc_dates,
         forecast_df["predicted_revenue"],
         label=f"{horizon}-Day Forward Forecast",
         color="#10b981",
         linewidth=2,
+    )
+    ax.fill_between(
+        fc_dates,
+        forecast_df["lower_95"],
+        forecast_df["upper_95"],
+        color="#10b981",
+        alpha=0.18,
+        label="95% Confidence Band",
     )
     ax.set_title("Daily Revenue Forecasting: Test Evaluation & 30-Day Projection")
     ax.set_xlabel("Date")
@@ -201,10 +251,12 @@ def train_and_evaluate_forecasting(
         "best_model": best_name,
         "test_days": int(test_days),
         "horizon_days": int(horizon),
+        "residual_std": round(residual_std, 2),
         "models": results,
         "forecast_total_revenue": round(float(forecast_df["predicted_revenue"].sum()), 2),
         "forecast_avg_daily_revenue": round(float(forecast_df["predicted_revenue"].mean()), 2),
         "artifact_path": str(model_path),
         "forecast_csv_path": str(forecast_csv_path),
+        "backtest_csv_path": str(backtest_csv_path),
         "plot_path": str(plot_path),
     }

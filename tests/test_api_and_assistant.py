@@ -10,15 +10,20 @@ from src.ai_assistant.assistant import BusinessAssistant
 from src.api.main import (
     app,
     ask_assistant,
+    get_category_performance,
     get_customer_segments,
     get_executive_kpis,
+    get_forecast_backtest,
     get_high_risk_customers,
+    get_inventory_health,
     get_ml_metrics,
     get_monthly_trend,
+    get_new_vs_returning,
     get_payment_methods,
     get_regional_performance,
     get_sales_forecast,
     get_top_products,
+    get_weekly_trend,
     health_check,
     predict_churn,
 )
@@ -93,6 +98,11 @@ def test_assistant_and_api_endpoints(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert len(get_top_products()) > 0
     assert len(get_regional_performance()) > 0
     assert len(get_payment_methods()) > 0
+    assert len(get_weekly_trend()) > 0
+    assert len(get_category_performance()) > 0
+    assert len(get_inventory_health()) > 0
+    assert len(get_new_vs_returning()) > 0
+    assert len(get_forecast_backtest()) > 0
     assert "forecasting" in get_ml_metrics()
     assert len(get_sales_forecast()) == settings.ml.forecast_horizon_days
     assert len(get_customer_segments()) >= 3

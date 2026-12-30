@@ -40,6 +40,10 @@ def add_time_series_features(daily_df: pd.DataFrame) -> pd.DataFrame:
     df["day_of_year"] = dt.dt.day_of_year
     df["is_weekend"] = (df["day_of_week"] >= 5).astype(int)
     df["is_q4_holiday"] = df["month"].isin([11, 12]).astype(int)
+    df["sin_dow"] = np.sin(2.0 * np.pi * df["day_of_week"] / 7.0)
+    df["cos_dow"] = np.cos(2.0 * np.pi * df["day_of_week"] / 7.0)
+    df["sin_annual"] = np.sin(2.0 * np.pi * df["day_of_year"] / 365.25)
+    df["cos_annual"] = np.cos(2.0 * np.pi * df["day_of_year"] / 365.25)
     df["time_idx"] = np.arange(len(df), dtype=float)
 
     df["lag_1"] = df["daily_revenue"].shift(1)
@@ -47,6 +51,7 @@ def add_time_series_features(daily_df: pd.DataFrame) -> pd.DataFrame:
     df["lag_14"] = df["daily_revenue"].shift(14)
     df["lag_28"] = df["daily_revenue"].shift(28)
     df["rolling_mean_7"] = df["daily_revenue"].shift(1).rolling(7, min_periods=1).mean()
+    df["rolling_mean_14"] = df["daily_revenue"].shift(1).rolling(14, min_periods=1).mean()
     df["rolling_mean_30"] = df["daily_revenue"].shift(1).rolling(30, min_periods=1).mean()
     df["rolling_std_7"] = df["daily_revenue"].shift(1).rolling(7, min_periods=1).std().fillna(0.0)
     return df

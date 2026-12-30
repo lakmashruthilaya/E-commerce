@@ -76,6 +76,10 @@ class BusinessAssistant:
         q = question.lower().strip()
         if q.startswith("sql:"):
             return "custom_sql"
+        if any(k in q for k in ("inventory", "stock", "low stock", "out of stock")):
+            return "inventory_health"
+        if any(k in q for k in ("new vs returning", "retention", "repeat")):
+            return "new_vs_returning"
         if any(k in q for k in ("forecast", "predict", "next 30", "upcoming sales", "projection")):
             return "sales_forecast"
         if any(k in q for k in ("churn", "at risk", "retention", "leaving", "attrition")):
@@ -109,6 +113,37 @@ class BusinessAssistant:
                 answer=f"Executed read-only SQL query and returned **{len(df)}** row(s).",
                 data=df.head(50).to_dict(orient="records"),
                 sql_used=raw_sql,
+            )
+
+        if intent == "inventory_health":
+            df = self.runner.run_named_query("inventory_health")
+            low_count = int((df["stock_qty"] <= 60).sum())
+            out_count = int((df["stock_qty"] <= 0).sum())
+            answer = (
+                f"Inventory covers **{len(df)}** SKUs with **{int(df['stock_qty'].sum()):,}** total units: "
+                f"**{low_count}** SKUs at or below 60 units and **{out_count}** out of stock."
+            )
+            return AssistantResponse(
+                question=question,
+                intent=intent,
+                answer=answer,
+                data=df.head(20).to_dict(orient="records"),
+                sql_used="Named SQL query: inventory_health",
+            )
+
+        if intent == "new_vs_returning":
+            df = self.runner.run_named_query("new_vs_returning_monthly")
+            latest = df.iloc[-1]
+            answer = (
+                f"In **{latest['year_month']}**, **{int(latest['new_customers'])}** new customers and "
+                f"**{int(latest['returning_customers'])}** returning customers generated orders."
+            )
+            return AssistantResponse(
+                question=question,
+                intent=intent,
+                answer=answer,
+                data=df.tail(12).to_dict(orient="records"),
+                sql_used="Named SQL query: new_vs_returning_monthly",
             )
 
         if intent == "sales_forecast":

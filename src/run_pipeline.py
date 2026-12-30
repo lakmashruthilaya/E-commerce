@@ -19,6 +19,7 @@ from src.data_generation.generator import generate_all_datasets
 from src.etl.cleaner import run_cleaning_pipeline
 from src.etl.eda import run_eda_pipeline
 from src.etl.powerbi_exporter import export_powerbi_datasets
+from src.etl.vercel_snapshot import export_vercel_snapshot
 from src.ml.evaluate import run_all_ml_pipelines
 from src.utils.logger import get_logger
 from src.warehouse.local_sql_runner import LocalWarehouseRunner
@@ -41,6 +42,7 @@ def run_full_platform_pipeline() -> dict[str, Any]:
 
     ml_metrics = run_all_ml_pipelines()
     export_paths = export_powerbi_datasets()
+    snapshot_path = export_vercel_snapshot()
 
     elapsed_sec = round(time.perf_counter() - start_time, 2)
     summary = {
@@ -62,6 +64,7 @@ def run_full_platform_pipeline() -> dict[str, Any]:
             "segmentation_silhouette": ml_metrics["segmentation"]["best_silhouette"],
         },
         "powerbi_exports": {k: str(v) for k, v in export_paths.items()},
+        "vercel_snapshot": str(snapshot_path),
     }
     logger.info("Full pipeline completed in %.2fs", elapsed_sec)
     return summary

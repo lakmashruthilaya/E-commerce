@@ -94,6 +94,56 @@ def get_payment_methods() -> list[dict[str, Any]]:
         raise HTTPException(status_code=500, detail=exc.to_dict()) from exc
 
 
+@app.get("/analytics/weekly-trend")
+def get_weekly_trend() -> list[dict[str, Any]]:
+    """Return weekly revenue and 4-week rolling average."""
+    try:
+        df = _get_runner().run_named_query("weekly_revenue_trend")
+        return df.fillna(0.0).to_dict(orient="records")
+    except EcommercePlatformError as exc:
+        raise HTTPException(status_code=500, detail=exc.to_dict()) from exc
+
+
+@app.get("/analytics/categories")
+def get_category_performance() -> list[dict[str, Any]]:
+    """Return category-wise revenue, gross profit, margin %, and share %."""
+    try:
+        df = _get_runner().run_named_query("category_performance")
+        return df.to_dict(orient="records")
+    except EcommercePlatformError as exc:
+        raise HTTPException(status_code=500, detail=exc.to_dict()) from exc
+
+
+@app.get("/analytics/inventory")
+def get_inventory_health() -> list[dict[str, Any]]:
+    """Return product stock levels, 30-day velocity, and days of supply."""
+    try:
+        df = _get_runner().run_named_query("inventory_health")
+        return df.to_dict(orient="records")
+    except EcommercePlatformError as exc:
+        raise HTTPException(status_code=500, detail=exc.to_dict()) from exc
+
+
+@app.get("/analytics/new-vs-returning")
+def get_new_vs_returning() -> list[dict[str, Any]]:
+    """Return monthly new vs returning customer counts and revenue."""
+    try:
+        df = _get_runner().run_named_query("new_vs_returning_monthly")
+        return df.fillna(0.0).to_dict(orient="records")
+    except EcommercePlatformError as exc:
+        raise HTTPException(status_code=500, detail=exc.to_dict()) from exc
+
+
+@app.get("/ml/forecast/backtest")
+def get_forecast_backtest() -> list[dict[str, Any]]:
+    """Return test-set actual vs predicted revenue backtest rows."""
+    settings = get_settings()
+    path = settings.paths.models_reports_dir / "forecast_backtest.csv"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Forecast backtest CSV not found.")
+    return load_dataframe(path).to_dict(orient="records")
+
+
 @app.get("/ml/metrics")
 def get_ml_metrics() -> dict[str, Any]:
     """Return real computed evaluation metrics for all ML pipelines."""

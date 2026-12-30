@@ -28,6 +28,8 @@ def load_dashboard_data() -> dict[str, Any]:
     top_products = runner.run_named_query("top_products_by_category")
     regions = runner.run_named_query("regional_loyalty_performance")
     payments = runner.run_named_query("payment_method_health")
+    inventory = runner.run_named_query("inventory_health")
+    new_vs_ret = runner.run_named_query("new_vs_returning_monthly")
 
     orders = load_dataframe(settings.paths.data_processed_dir / "orders_clean.parquet")
     customers = load_dataframe(settings.paths.data_processed_dir / "customers_clean.parquet")
@@ -46,6 +48,8 @@ def load_dashboard_data() -> dict[str, Any]:
         "top_products": top_products,
         "regions": regions,
         "payments": payments,
+        "inventory": inventory,
+        "new_vs_ret": new_vs_ret,
         "orders": orders,
         "customers": customers,
         "products": products,
@@ -90,6 +94,13 @@ def _render_executive_overview(data: dict[str, Any]) -> None:
     c2.metric("Gross Profit", f"${total_profit:,.2f}", f"{margin_pct:.1f}% margin")
     c3.metric("Realized Orders", f"{len(realized):,}")
     c4.metric("Average Order Value", f"${aov:,.2f}")
+
+    st.download_button(
+        "Download Filtered Sales CSV",
+        data=realized.to_csv(index=False).encode("utf-8"),
+        file_name="filtered_sales_report.csv",
+        mime="text/csv",
+    )
 
     monthly_filtered = (
         realized.assign(year_month=realized["order_timestamp"].dt.to_period("M").astype(str))
@@ -269,6 +280,32 @@ def _render_segmentation(data: dict[str, Any]) -> None:
             st.image(str(p), caption=p.name, use_container_width=True)
 
 
+def _render_inventory(data: dict[str, Any]) -> None:
+    st.subheader("Inventory Analytics & Stock Alerts")
+    inv = data["inventory"].copy()
+    inv["stock_status"] = inv.apply(
+        lambda r: "Out of Stock" if r["stock_qty"] <= 0 else ("Low Stock" if r["stock_qty"] <= 60 or r["days_of_supply"] <= 30 else "Healthy"),
+        axis=1,
+    )
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Total SKUs", f"{len(inv):,}")
+    c2.metric("Total Units on Hand", f"{int(inv['stock_qty'].sum()):,}")
+    c3.metric("Low-Stock Alerts", f"{int((inv['stock_status'] == 'Low Stock').sum())}")
+    c4.metric("Out-of-Stock SKUs", f"{int((inv['stock_status'] == 'Out of Stock').sum())}")
+    st.plotly_chart(
+        px.scatter(
+            inv,
+            x="stock_qty",
+            y="units_sold_30d",
+            color="stock_status",
+            hover_data=["product_id", "product_name", "category", "days_of_supply"],
+            title="On-Hand Stock vs 30-Day Sales Velocity",
+        ),
+        use_container_width=True,
+    )
+    st.dataframe(inv, use_container_width=True)
+
+
 def _render_ai_assistant() -> None:
     st.subheader("AI Business Assistant")
     st.caption(
@@ -325,6 +362,7 @@ def main() -> None:
             "SQL Analytics Explorer",
             "Forecasting & Churn Lab",
             "Customer Segmentation",
+            "Inventory Analytics",
             "AI Business Assistant",
         ],
     )
@@ -337,6 +375,8 @@ def main() -> None:
         _render_forecasting_and_churn(data)
     elif page == "Customer Segmentation":
         _render_segmentation(data)
+    elif page == "Inventory Analytics":
+        _render_inventory(data)
     else:
         _render_ai_assistant()
 

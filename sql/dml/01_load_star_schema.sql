@@ -56,7 +56,8 @@ USING (
         $1:unit_cost::NUMBER(12, 2)    AS unit_cost,
         $1:unit_price::NUMBER(12, 2)   AS unit_price,
         $1:unit_margin::NUMBER(12, 2)  AS unit_margin,
-        $1:unit_margin_pct::NUMBER(8, 4) AS unit_margin_pct
+        $1:unit_margin_pct::NUMBER(8, 4) AS unit_margin_pct,
+        $1:stock_qty::INTEGER          AS stock_qty
     FROM @ECOMMERCE_INTERNAL_STAGE/products/
 ) AS src
 ON tgt.product_id = src.product_id
@@ -64,11 +65,12 @@ WHEN MATCHED THEN UPDATE SET
     tgt.unit_cost = src.unit_cost,
     tgt.unit_price = src.unit_price,
     tgt.unit_margin = src.unit_margin,
-    tgt.unit_margin_pct = src.unit_margin_pct
+    tgt.unit_margin_pct = src.unit_margin_pct,
+    tgt.stock_qty = src.stock_qty
 WHEN NOT MATCHED THEN INSERT (
     product_id, product_name, category, subcategory, supplier,
-    unit_cost, unit_price, unit_margin, unit_margin_pct
+    unit_cost, unit_price, unit_margin, unit_margin_pct, stock_qty
 ) VALUES (
     src.product_id, src.product_name, src.category, src.subcategory, src.supplier,
-    src.unit_cost, src.unit_price, src.unit_margin, src.unit_margin_pct
+    src.unit_cost, src.unit_price, src.unit_margin, src.unit_margin_pct, src.stock_qty
 );

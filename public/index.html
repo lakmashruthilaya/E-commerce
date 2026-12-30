@@ -1,198 +1,961 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI E-Commerce BI &amp; Predictive Analytics Platform</title>
+  <title>PulseBI — AI-Powered E-Commerce Intelligence &amp; Predictive Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(79, 70, 229, 0.16), rgba(79, 70, 229, 0.04));
+      border-left: 3px solid #6366f1;
+      color: #6366f1;
+    }
+    .dark .nav-item.active { color: #a5b4fc; }
+    th.sortable { cursor: pointer; user-select: none; }
+    th.sortable:hover { text-decoration: underline; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen">
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 class="text-xl font-bold text-white">AI-Powered E-Commerce BI &amp; Predictive Analytics</h1>
-        <p class="text-xs text-slate-400">Star-Schema Warehouse • Sales Forecasting • Churn Risk • RFM Segmentation • AI Assistant</p>
-      </div>
-      <div class="flex items-center gap-3">
-        <span id="status-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">API Connected</span>
-        <a href="/api/docs" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white">Swagger API Docs</a>
-      </div>
-    </div>
-  </header>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <div class="flex min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
 
-  <main class="max-w-7xl mx-auto px-4 py-6 space-y-8">
-    <!-- KPI Row -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-xs text-slate-400 uppercase">Total Realized Revenue</p>
-        <p id="kpi-rev" class="text-2xl font-bold text-white mt-1">--</p>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-xs text-slate-400 uppercase">Gross Profit &amp; Margin</p>
-        <p id="kpi-profit" class="text-2xl font-bold text-emerald-400 mt-1">--</p>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-xs text-slate-400 uppercase">Realized Orders / AOV</p>
-        <p id="kpi-orders" class="text-2xl font-bold text-sky-400 mt-1">--</p>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <p class="text-xs text-slate-400 uppercase">30-Day Sales Forecast</p>
-        <p id="kpi-forecast" class="text-2xl font-bold text-violet-400 mt-1">--</p>
-      </div>
-    </section>
-
-    <!-- Charts Row 1 -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <h2 class="text-sm font-semibold text-slate-200 mb-2">Monthly Revenue &amp; Gross Profit Trend</h2>
-        <div id="chart-monthly" class="h-80"></div>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <h2 class="text-sm font-semibold text-slate-200 mb-2">30-Day Daily Revenue Forecast</h2>
-        <div id="chart-forecast" class="h-80"></div>
-      </div>
-    </section>
-
-    <!-- Charts Row 2 -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <h2 class="text-sm font-semibold text-slate-200 mb-2">RFM Customer Segments</h2>
-        <div id="chart-segments" class="h-80"></div>
-      </div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-        <h2 class="text-sm font-semibold text-slate-200 mb-2">Regional Revenue Share</h2>
-        <div id="chart-regions" class="h-80"></div>
-      </div>
-    </section>
-
-    <!-- ML Metrics & Churn Simulator -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
-        <h2 class="text-base font-semibold text-white">Verified Model Evaluation Summary</h2>
-        <div id="ml-metrics-box" class="text-sm text-slate-300 space-y-2"></div>
-      </div>
-
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
-        <h2 class="text-base font-semibold text-white">Live Customer Churn Risk Simulator</h2>
-        <form id="churn-form" class="grid grid-cols-2 gap-3 text-sm">
-          <label class="block">
-            <span class="text-xs text-slate-400">Recency (days)</span>
-            <input id="inp-recency" type="number" value="95" min="0" class="mt-1 w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-1.5 text-white" />
-          </label>
-          <label class="block">
-            <span class="text-xs text-slate-400">Frequency (orders)</span>
-            <input id="inp-freq" type="number" value="3" min="1" class="mt-1 w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-1.5 text-white" />
-          </label>
-          <label class="block">
-            <span class="text-xs text-slate-400">Monetary ($)</span>
-            <input id="inp-monetary" type="number" value="210" min="0" class="mt-1 w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-1.5 text-white" />
-          </label>
-          <label class="block">
-            <span class="text-xs text-slate-400">Loyalty Tier</span>
-            <select id="inp-tier" class="mt-1 w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-1.5 text-white">
-              <option>Bronze</option><option>Silver</option><option>Gold</option><option>Platinum</option>
-            </select>
-          </label>
-          <button type="submit" class="col-span-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2 rounded-lg">Predict Churn Risk</button>
-        </form>
-        <div id="churn-result" class="text-sm text-slate-300"></div>
-      </div>
-    </section>
-
-    <!-- AI Business Assistant -->
-    <section class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-semibold text-white">AI Business Assistant</h2>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <button type="button" onclick="askQuick('What is our total revenue and gross margin?')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">Total Revenue</button>
-          <button type="button" onclick="askQuick('What is the 30 day sales forecast?')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">30D Forecast</button>
-          <button type="button" onclick="askQuick('How many customers are at high churn risk?')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">Churn Risk</button>
-          <button type="button" onclick="askQuick('Show customer segments breakdown')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">Segments</button>
-          <button type="button" onclick="askQuick('Which top products sell best?')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700">Top Products</button>
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="px-5 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="h-8 w-8 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">PB</span>
+            <span class="font-bold text-base tracking-tight">PulseBI Commerce</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Enterprise BI &amp; Predictive Suite</p>
         </div>
+        <button type="button" class="lg:hidden text-slate-500 hover:text-slate-800 dark:hover:text-white" onclick="toggleSidebar(false)" aria-label="Close navigation">&times;</button>
       </div>
-      <div class="flex gap-2">
-        <input id="assistant-input" type="text" placeholder="Ask about revenue, churn, customer segments, products, payments, or forecasts..." class="flex-1 rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white" />
-        <button id="assistant-btn" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-sm font-medium text-white">Ask</button>
+
+      <nav class="flex-1 overflow-y-auto py-4 space-y-1 text-sm font-medium">
+        <button type="button" data-tab="overview" class="nav-item active w-full text-left px-5 py-2.5 flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800/60">
+          <span>Executive Dashboard</span>
+        </button>
+        <button type="button" data-tab="sales" class="nav-item w-full text-left px-5 py-2.5 flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800/60">
+          <span>Sales Analytics</span>
+        </button>
+        <button type="button" data-tab="customers" class="nav-item w-full text-left px-5 py-2.5 flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800/60">
+          <span>Customer Analytics</span>
+        </button>
+        <button type="button" data-tab="ml" class="nav-item w-full text-left px-5 py-2.5 flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800/60">
+          <span>ML &amp; Forecasting</span>
+        </button>
+        <button type="button" data-tab="inventory" class="nav-item w-full text-left px-5 py-2.5 flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800/60">
+          <span>Inventory Analytics</span>
+        </button>
+        <button type="button" data-tab="assistant" class="nav-item w-full text-left px-5 py-2.5 flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800/60">
+          <span>AI Business Assistant</span>
+        </button>
+        <button type="button" data-tab="reports" class="nav-item w-full text-left px-5 py-2.5 flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800/60">
+          <span>Reports &amp; Exports</span>
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500 dark:text-slate-400">API Status</span>
+          <span id="api-pill" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-medium">Loading...</span>
+        </div>
+        <a href="/api/docs" target="_blank" rel="noopener" class="block w-full text-center py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium transition">
+          Open Swagger API Docs
+        </a>
       </div>
-      <div id="assistant-answer" class="text-sm text-slate-200 bg-slate-950/70 border border-slate-800 rounded-lg p-3 min-h-[3rem]">Ask a question above to query verified warehouse &amp; ML metrics.</div>
-      <div id="assistant-table" class="overflow-x-auto"></div>
-    </section>
-  </main>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar + Global Filters -->
+      <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 lg:px-8 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button type="button" class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-sm" onclick="toggleSidebar(true)" aria-label="Open navigation">Menu</button>
+            <div>
+              <h1 id="page-title" class="text-lg font-bold tracking-tight">Executive Dashboard</h1>
+              <p id="page-subtitle" class="text-xs text-slate-500 dark:text-slate-400">Real-time business intelligence over star-schema warehouse</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <label class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
+              <span class="text-slate-500 dark:text-slate-400">From</span>
+              <input id="filter-start" type="month" class="bg-transparent outline-none font-medium" />
+            </label>
+            <label class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
+              <span class="text-slate-500 dark:text-slate-400">To</span>
+              <input id="filter-end" type="month" class="bg-transparent outline-none font-medium" />
+            </label>
+            <select id="filter-category" class="bg-slate-100 dark:bg-slate-800 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-medium outline-none">
+              <option value="All">All Categories</option>
+            </select>
+            <button id="filter-reset" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium">Reset</button>
+            <button id="theme-toggle" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium">Light Mode</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Error Banner -->
+      <div id="error-banner" class="hidden mx-4 lg:mx-8 mt-4 p-4 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-sm flex items-center justify-between gap-4">
+        <span id="error-text">Unable to load analytics data.</span>
+        <button type="button" onclick="loadAllData()" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-medium">Retry</button>
+      </div>
+
+      <!-- Loading Skeleton -->
+      <div id="loading-state" class="p-6 lg:p-8 space-y-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="h-24 rounded-xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+          <div class="h-24 rounded-xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+          <div class="h-24 rounded-xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+          <div class="h-24 rounded-xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+        </div>
+        <div class="h-80 rounded-xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+      </div>
+
+      <!-- Main Tab Panels -->
+      <main id="app-content" class="hidden flex-1 p-4 lg:p-8 space-y-6 max-w-[1600px] w-full mx-auto">
+
+        <!-- 1. EXECUTIVE OVERVIEW -->
+        <section id="tab-overview" class="tab-panel space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-4" id="kpi-grid"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-sm font-semibold">Revenue &amp; Gross Profit Trajectory</h2>
+                <span id="overview-range-badge" class="text-xs text-slate-500 dark:text-slate-400"></span>
+              </div>
+              <div id="chart-overview-trend" class="h-80"></div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+              <h2 class="text-sm font-semibold mb-2">Category Revenue Mix</h2>
+              <div id="chart-overview-category" class="h-80"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+              <h2 class="text-sm font-semibold mb-2">Regional Revenue Share</h2>
+              <div id="chart-overview-region" class="h-72"></div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+              <h2 class="text-sm font-semibold mb-3">Executive Highlights</h2>
+              <div id="overview-highlights" class="space-y-3 text-sm"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. SALES ANALYTICS -->
+        <section id="tab-sales" class="tab-panel hidden space-y-6">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <h2 class="text-sm font-semibold">Sales Performance Trend</h2>
+              <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-1 text-xs font-medium">
+                <button type="button" data-granularity="daily" class="gran-btn px-3 py-1 rounded-md">Daily</button>
+                <button type="button" data-granularity="weekly" class="gran-btn px-3 py-1 rounded-md">Weekly</button>
+                <button type="button" data-granularity="monthly" class="gran-btn px-3 py-1 rounded-md bg-indigo-600 text-white">Monthly</button>
+              </div>
+            </div>
+            <div id="chart-sales-granularity" class="h-80"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+              <h2 class="text-sm font-semibold mb-2">Category-Wise Revenue &amp; Margin</h2>
+              <div id="chart-sales-category" class="h-72"></div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+              <h2 class="text-sm font-semibold mb-2">Payment Method Volume &amp; Failure Rate</h2>
+              <div id="chart-sales-payments" class="h-72"></div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-sm font-semibold">Top-Selling Products Catalog</h2>
+              <input id="sales-product-search" type="search" placeholder="Search product, SKU, or category..." class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs w-64 outline-none" />
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                    <th class="py-2 px-2 text-left sortable" onclick="sortProducts('product_name')">Product</th>
+                    <th class="py-2 px-2 text-left sortable" onclick="sortProducts('category')">Category</th>
+                    <th class="py-2 px-2 text-right sortable" onclick="sortProducts('total_units_sold')">Units Sold</th>
+                    <th class="py-2 px-2 text-right sortable" onclick="sortProducts('unit_price')">Unit Price</th>
+                    <th class="py-2 px-2 text-right sortable" onclick="sortProducts('total_revenue')">Revenue</th>
+                    <th class="py-2 px-2 text-right sortable" onclick="sortProducts('total_profit')">Gross Profit</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-products-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. CUSTOMER ANALYTICS -->
+        <section id="tab-customers" class="tab-panel hidden space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="customer-kpi-grid"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+              <h2 class="text-sm font-semibold mb-2">New vs Returning Customers (Monthly)</h2>
+              <div id="chart-new-returning" class="h-80"></div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+              <h2 class="text-sm font-semibold mb-2">RFM Customer Segmentation</h2>
+              <div id="chart-customer-segments" class="h-80"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+              <h2 class="text-sm font-semibold">Cohort Retention &amp; CLV (Recent 15 Cohorts)</h2>
+              <div class="overflow-x-auto max-h-72">
+                <table class="w-full text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                      <th class="py-2 px-2 text-left">Cohort</th>
+                      <th class="py-2 px-2 text-right">Size</th>
+                      <th class="py-2 px-2 text-right">Repeat %</th>
+                      <th class="py-2 px-2 text-right">30d+ Retained %</th>
+                      <th class="py-2 px-2 text-right">Avg CLV</th>
+                    </tr>
+                  </thead>
+                  <tbody id="retention-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm font-semibold">High Churn-Risk Customers</h2>
+                <input id="churn-search" type="search" placeholder="Filter customer ID or region..." class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none" />
+              </div>
+              <div class="overflow-x-auto max-h-72">
+                <table class="w-full text-xs">
+                  <thead>
+                    <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                      <th class="py-2 px-2 text-left">Customer</th>
+                      <th class="py-2 px-2 text-left">Region / Tier</th>
+                      <th class="py-2 px-2 text-right">Recency</th>
+                      <th class="py-2 px-2 text-right">Monetary</th>
+                      <th class="py-2 px-2 text-right">Churn Prob</th>
+                    </tr>
+                  </thead>
+                  <tbody id="churn-customers-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. ML & FORECASTING -->
+        <section id="tab-ml" class="tab-panel hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+              <h2 class="text-sm font-semibold mb-2">30-Day Revenue Forecast (95% Confidence Interval)</h2>
+              <div id="chart-ml-forecast" class="h-80"></div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+              <h2 class="text-sm font-semibold mb-2">Actual vs Predicted Revenue (Test Holdout)</h2>
+              <div id="chart-ml-backtest" class="h-80"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+              <h2 class="text-sm font-semibold">Evaluated Model Benchmarks</h2>
+              <div id="ml-benchmark-tables" class="space-y-4 text-xs"></div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+              <h2 class="text-sm font-semibold">Live Churn Risk Simulator</h2>
+              <form id="churn-form" class="grid grid-cols-2 gap-3 text-xs">
+                <label class="block">
+                  <span class="text-slate-500 dark:text-slate-400">Recency (days)</span>
+                  <input id="inp-recency" type="number" value="95" min="0" max="1000" required class="mt-1 w-full rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5" />
+                </label>
+                <label class="block">
+                  <span class="text-slate-500 dark:text-slate-400">Frequency (orders)</span>
+                  <input id="inp-freq" type="number" value="3" min="1" max="500" required class="mt-1 w-full rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5" />
+                </label>
+                <label class="block">
+                  <span class="text-slate-500 dark:text-slate-400">Monetary ($)</span>
+                  <input id="inp-monetary" type="number" value="210" min="0" step="1" required class="mt-1 w-full rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5" />
+                </label>
+                <label class="block">
+                  <span class="text-slate-500 dark:text-slate-400">Loyalty Tier</span>
+                  <select id="inp-tier" class="mt-1 w-full rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5">
+                    <option>Bronze</option><option>Silver</option><option>Gold</option><option>Platinum</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="text-slate-500 dark:text-slate-400">Return Rate (0-1)</span>
+                  <input id="inp-return" type="number" value="0.10" min="0" max="1" step="0.05" required class="mt-1 w-full rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5" />
+                </label>
+                <label class="block">
+                  <span class="text-slate-500 dark:text-slate-400">Avg Delivery Days</span>
+                  <input id="inp-delivery" type="number" value="5.5" min="1" max="30" step="0.5" required class="mt-1 w-full rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1.5" />
+                </label>
+                <button type="submit" class="col-span-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2 rounded-lg transition">Score Churn Probability</button>
+              </form>
+              <div id="churn-result" class="text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. INVENTORY ANALYTICS -->
+        <section id="tab-inventory" class="tab-panel hidden space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="inventory-kpi-grid"></div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+            <h2 class="text-sm font-semibold mb-2">Stock Level vs 30-Day Sales Velocity (Fast vs Slow Movers)</h2>
+            <div id="chart-inventory-scatter" class="h-80"></div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-sm font-semibold">SKU Inventory &amp; Replenishment Monitor</h2>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <select id="inv-status-filter" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <option value="All">All Stock Status</option>
+                  <option value="Low Stock">Low Stock Alerts</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                  <option value="Healthy">Healthy</option>
+                </select>
+                <select id="inv-velocity-filter" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <option value="All">All Velocity Tiers</option>
+                  <option value="Fast-Moving">Fast-Moving</option>
+                  <option value="Steady">Steady</option>
+                  <option value="Slow-Moving">Slow-Moving</option>
+                </select>
+                <input id="inv-search" type="search" placeholder="Search SKU or supplier..." class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 outline-none" />
+              </div>
+            </div>
+            <div class="overflow-x-auto max-h-96">
+              <table class="w-full text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                    <th class="py-2 px-2 text-left">SKU</th>
+                    <th class="py-2 px-2 text-left">Product</th>
+                    <th class="py-2 px-2 text-left">Category</th>
+                    <th class="py-2 px-2 text-right">Stock Qty</th>
+                    <th class="py-2 px-2 text-right">30d Units</th>
+                    <th class="py-2 px-2 text-right">Days Supply</th>
+                    <th class="py-2 px-2 text-left">Status</th>
+                    <th class="py-2 px-2 text-left">Velocity</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. AI BUSINESS ASSISTANT -->
+        <section id="tab-assistant" class="tab-panel hidden space-y-6">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm space-y-4">
+            <div>
+              <h2 class="text-base font-semibold">AI Business Assistant</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Query verified warehouse KPIs, forecasting, customer CLV, churn risk, and inventory health directly from the FastAPI backend.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button type="button" onclick="askQuick('What is our total revenue, gross profit, and margin?')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition">Executive KPIs</button>
+              <button type="button" onclick="askQuick('What is the 30 day sales forecast?')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition">30-Day Forecast</button>
+              <button type="button" onclick="askQuick('Show low stock and inventory health')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition">Inventory Alerts</button>
+              <button type="button" onclick="askQuick('What is average CLV and customer retention?')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition">CLV &amp; Retention</button>
+              <button type="button" onclick="askQuick('How many customers are at high churn risk?')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition">Churn Risk</button>
+              <button type="button" onclick="askQuick('Which product category performs best?')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white transition">Categories</button>
+            </div>
+            <div class="flex gap-2">
+              <input id="assistant-input" type="text" placeholder="Ask a question about sales, inventory, customers, churn, or forecasts..." class="flex-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm outline-none" />
+              <button id="assistant-btn" type="button" class="px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold">Ask</button>
+            </div>
+            <div id="assistant-answer" class="text-sm rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-4">Ask any question above to inspect real backend &amp; warehouse results.</div>
+            <div id="assistant-table" class="overflow-x-auto"></div>
+          </div>
+        </section>
+
+        <!-- 7. REPORTS & EXPORTS -->
+        <section id="tab-reports" class="tab-panel hidden space-y-6">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 class="text-base font-semibold">Filtered BI Reports &amp; Exports</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Uses your active Date Range and Category filters from the top bar.</p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" onclick="downloadSalesCsv()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Export Sales Report (CSV)</button>
+                <button type="button" onclick="downloadSummaryJson()" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Download Analytics Summary (JSON)</button>
+              </div>
+            </div>
+
+            <div id="report-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+            <div class="overflow-x-auto max-h-96">
+              <table class="w-full text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500">
+                    <th class="py-2 px-2 text-left">Month</th>
+                    <th class="py-2 px-2 text-left">Category</th>
+                    <th class="py-2 px-2 text-right">Orders</th>
+                    <th class="py-2 px-2 text-right">Units</th>
+                    <th class="py-2 px-2 text-right">Revenue</th>
+                    <th class="py-2 px-2 text-right">Gross Profit</th>
+                  </tr>
+                </thead>
+                <tbody id="reports-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
 
   <script>
-    const fmtUSD = (v) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(v || 0);
-    const plotLayout = {
-      paper_bgcolor: 'rgba(0,0,0,0)',
-      plot_bgcolor: 'rgba(0,0,0,0)',
-      font: { color: '#cbd5e1' },
-      margin: { t: 15, r: 15, b: 45, l: 55 }
+    const state = {
+      snap: null,
+      activeTab: 'overview',
+      granularity: 'monthly',
+      prodSortKey: 'total_revenue',
+      prodSortAsc: false
     };
 
-    async function initDashboard() {
-      const res = await fetch('/api/snapshot');
-      const snap = await res.json();
-      const k = snap.kpis;
-      document.getElementById('kpi-rev').textContent = fmtUSD(k.total_realized_revenue);
-      document.getElementById('kpi-profit').textContent = `${fmtUSD(k.total_gross_profit)} (${k.gross_margin_pct}%)`;
-      document.getElementById('kpi-orders').textContent = `${k.realized_orders.toLocaleString()} / ${fmtUSD(k.avg_order_value)}`;
-      document.getElementById('kpi-forecast').textContent = fmtUSD(snap.ml_metrics.forecasting.forecast_total_revenue);
+    const fmtUSD = (v) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(Number(v) || 0);
+    const fmtNum = (v) => new Intl.NumberFormat('en-US').format(Number(v) || 0);
 
-      Plotly.newPlot('chart-monthly', [
-        { x: snap.monthly_trend.map(r => r.year_month), y: snap.monthly_trend.map(r => r.monthly_revenue), name: 'Revenue', type: 'scatter', mode: 'lines+markers', line: { color: '#38bdf8' } },
-        { x: snap.monthly_trend.map(r => r.year_month), y: snap.monthly_trend.map(r => r.monthly_profit), name: 'Gross Profit', type: 'scatter', mode: 'lines+markers', line: { color: '#34d399' } }
-      ], plotLayout, { responsive: true });
+    function isDark() {
+      return document.documentElement.classList.contains('dark');
+    }
 
-      Plotly.newPlot('chart-forecast', [
-        { x: snap.forecast_30d.map(r => r.forecast_date), y: snap.forecast_30d.map(r => r.predicted_revenue), name: 'Predicted Daily Revenue', type: 'scatter', mode: 'lines+markers', line: { color: '#a78bfa' } }
-      ], plotLayout, { responsive: true });
+    function getPlotLayout(extra = {}) {
+      const dark = isDark();
+      return Object.assign({
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { color: dark ? '#cbd5e1' : '#334155', family: 'Inter, sans-serif', size: 11 },
+        xaxis: { gridcolor: dark ? '#1e293b' : '#e2e8f0' },
+        yaxis: { gridcolor: dark ? '#1e293b' : '#e2e8f0' },
+        margin: { t: 18, r: 16, b: 42, l: 55 }
+      }, extra);
+    }
 
-      Plotly.newPlot('chart-segments', [
-        { x: snap.segments.map(s => s.segment_name), y: snap.segments.map(s => s.total_revenue), type: 'bar', marker: { color: ['#6366f1', '#10b981', '#f59e0b', '#ec4899'] } }
-      ], plotLayout, { responsive: true });
+    function toggleSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
 
-      const regMap = {};
-      snap.regions.forEach(r => { regMap[r.region] = (regMap[r.region] || 0) + r.total_revenue; });
-      Plotly.newPlot('chart-regions', [
-        { labels: Object.keys(regMap), values: Object.values(regMap), type: 'pie', hole: 0.4 }
-      ], plotLayout, { responsive: true });
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      localStorage.setItem('pulsebi_theme', dark ? 'dark' : 'light');
+      document.getElementById('theme-toggle').textContent = dark ? 'Light Mode' : 'Dark Mode';
+      if (state.snap) renderAll();
+    }
 
-      const fc = snap.ml_metrics.forecasting;
-      const ch = snap.ml_metrics.churn;
-      const seg = snap.ml_metrics.segmentation;
-      document.getElementById('ml-metrics-box').innerHTML = `
-        <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
-          <p class="font-semibold text-sky-300">Forecasting (${fc.best_model})</p>
-          <p>MAE: ${fmtUSD(fc.models[fc.best_model].mae)} | RMSE: ${fmtUSD(fc.models[fc.best_model].rmse)} | MAPE: ${fc.models[fc.best_model].mape_pct}%</p>
-        </div>
-        <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
-          <p class="font-semibold text-emerald-300">Customer Churn (${ch.best_model})</p>
-          <p>ROC-AUC: ${ch.models[ch.best_model].roc_auc} | PR-AUC: ${ch.models[ch.best_model].pr_auc} | F1: ${ch.models[ch.best_model].f1} | Accuracy: ${(ch.models[ch.best_model].accuracy * 100).toFixed(2)}%</p>
-        </div>
-        <div class="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
-          <p class="font-semibold text-amber-300">RFM Segmentation (K-Means)</p>
-          <p>Optimal Clusters: k=${seg.best_k} | Silhouette Score: ${seg.best_silhouette} | High-Risk Churn Accounts: ${ch.high_risk_customers}</p>
+    document.getElementById('theme-toggle').addEventListener('click', () => applyTheme(!isDark()));
+
+    const TAB_META = {
+      overview: ['Executive Dashboard', 'Real-time business intelligence across revenue, customers, and margins'],
+      sales: ['Sales Analytics', 'Daily, weekly, and monthly trends, products, categories, regions & payments'],
+      customers: ['Customer Analytics', 'New vs returning buyers, CLV, cohort retention, RFM & churn risk'],
+      ml: ['ML & Forecasting Lab', 'Chronological backtesting, 30-day confidence bands & live churn scoring'],
+      inventory: ['Inventory Analytics', 'Stock health, low-stock alerts, days of supply & fast/slow movers'],
+      assistant: ['AI Business Assistant', 'Natural-language business intelligence backed by verified warehouse data'],
+      reports: ['Reports & Exports', 'Export filtered CSV sales reports and executive JSON summaries']
+    };
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        state.activeTab = tab;
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tab}`));
+        document.getElementById('page-title').textContent = TAB_META[tab][0];
+        document.getElementById('page-subtitle').textContent = TAB_META[tab][1];
+        toggleSidebar(false);
+        renderAll();
+      });
+    });
+
+    function getFilteredMonthlyCategory() {
+      const rows = state.snap.monthly_category_sales || [];
+      const start = document.getElementById('filter-start').value;
+      const end = document.getElementById('filter-end').value;
+      const cat = document.getElementById('filter-category').value;
+      return rows.filter(r =>
+        (!start || r.year_month >= start) &&
+        (!end || r.year_month <= end) &&
+        (cat === 'All' || r.category === cat)
+      );
+    }
+
+    function kpiCard(label, value, sub = '', accent = 'text-slate-900 dark:text-white') {
+      return `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+          <p class="text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">${label}</p>
+          <p class="text-xl font-bold mt-1 ${accent}">${value}</p>
+          ${sub ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${sub}</p>` : ''}
         </div>
       `;
     }
 
+    function renderOverview() {
+      const snap = state.snap;
+      const k = snap.kpis;
+      const filteredRows = getFilteredMonthlyCategory();
+      const cat = document.getElementById('filter-category').value;
+      const start = document.getElementById('filter-start').value;
+      const end = document.getElementById('filter-end').value;
+      const isFiltered = cat !== 'All' || start !== snap.monthly_trend[0].year_month || end !== snap.monthly_trend[snap.monthly_trend.length - 1].year_month;
+
+      const rev = isFiltered ? filteredRows.reduce((a, r) => a + r.revenue, 0) : k.total_realized_revenue;
+      const profit = isFiltered ? filteredRows.reduce((a, r) => a + r.profit, 0) : k.total_gross_profit;
+      const orders = isFiltered ? filteredRows.reduce((a, r) => a + r.order_count, 0) : k.realized_orders;
+      const aov = orders > 0 ? rev / orders : 0;
+      const marginPct = rev > 0 ? (profit / rev) * 100 : 0;
+
+      // Aggregate filtered monthly trend
+      const monthMap = {};
+      filteredRows.forEach(r => {
+        if (!monthMap[r.year_month]) monthMap[r.year_month] = { year_month: r.year_month, revenue: 0, profit: 0 };
+        monthMap[r.year_month].revenue += r.revenue;
+        monthMap[r.year_month].profit += r.profit;
+      });
+      const mTrend = Object.values(monthMap).sort((a, b) => a.year_month.localeCompare(b.year_month));
+      let growthPct = k.revenue_growth_pct || 0;
+      if (mTrend.length >= 2) {
+        const last = mTrend[mTrend.length - 1].revenue;
+        const prev = mTrend[mTrend.length - 2].revenue;
+        growthPct = prev > 0 ? ((last - prev) / prev) * 100 : 0;
+      }
+
+      document.getElementById('kpi-grid').innerHTML = [
+        kpiCard('Total Revenue', fmtUSD(rev), isFiltered ? 'Filtered slice' : 'All realized sales'),
+        kpiCard('Total Orders', fmtNum(orders), `${fmtNum(k.total_orders)} gross placed`, 'text-sky-600 dark:text-sky-400'),
+        kpiCard('Total Customers', fmtNum(k.total_customers), `${fmtNum(k.active_customers)} active buyers`),
+        kpiCard('Total Products', fmtNum(k.total_products), 'Active catalog SKUs'),
+        kpiCard('Avg Order Value', fmtUSD(aov), 'Per realized order'),
+        kpiCard('Gross Profit', fmtUSD(profit), `${marginPct.toFixed(2)}% gross margin`, 'text-emerald-600 dark:text-emerald-400'),
+        kpiCard('Revenue Growth', `${growthPct >= 0 ? '+' : ''}${growthPct.toFixed(2)}%`, 'Latest MoM growth', growthPct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500')
+      ].join('');
+
+      document.getElementById('overview-range-badge').textContent = `${start || 'Start'} to ${end || 'End'} (${cat})`;
+
+      Plotly.newPlot('chart-overview-trend', [
+        { x: mTrend.map(r => r.year_month), y: mTrend.map(r => r.revenue), name: 'Revenue', type: 'scatter', mode: 'lines+markers', line: { color: '#6366f1', width: 2.5 } },
+        { x: mTrend.map(r => r.year_month), y: mTrend.map(r => r.profit), name: 'Gross Profit', type: 'scatter', mode: 'lines+markers', line: { color: '#10b981', width: 2.5 } }
+      ], getPlotLayout(), { responsive: true });
+
+      const catTotals = {};
+      filteredRows.forEach(r => { catTotals[r.category] = (catTotals[r.category] || 0) + r.revenue; });
+      Plotly.newPlot('chart-overview-category', [{
+        labels: Object.keys(catTotals),
+        values: Object.values(catTotals),
+        type: 'pie',
+        hole: 0.45
+      }], getPlotLayout({ margin: { t: 10, r: 10, b: 10, l: 10 } }), { responsive: true });
+
+      const regMap = {};
+      snap.regions.forEach(r => { regMap[r.region] = (regMap[r.region] || 0) + r.total_revenue; });
+      Plotly.newPlot('chart-overview-region', [{
+        x: Object.keys(regMap),
+        y: Object.values(regMap),
+        type: 'bar',
+        marker: { color: ['#6366f1', '#0ea5e9', '#10b981', '#f59e0b'] }
+      }], getPlotLayout(), { responsive: true });
+
+      const ca = snap.customer_analytics;
+      const inv = snap.inventory_analytics.summary;
+      const fc = snap.ml_metrics.forecasting;
+      document.getElementById('overview-highlights').innerHTML = `
+        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 flex justify-between">
+          <span>30-Day Revenue Forecast (${fc.best_model})</span>
+          <strong class="text-indigo-600 dark:text-indigo-400">${fmtUSD(fc.forecast_total_revenue)}</strong>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 flex justify-between">
+          <span>Customer Lifetime Value (Avg / Repeat Rate)</span>
+          <strong>${fmtUSD(ca.clv_summary.avg_clv)} / ${ca.clv_summary.repeat_purchase_rate_pct}%</strong>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 flex justify-between">
+          <span>High Churn-Risk Customers</span>
+          <strong class="text-amber-600 dark:text-amber-400">${fmtNum(snap.churn_summary.tier_counts.High || 0)} of ${fmtNum(snap.churn_summary.total_scored)}</strong>
+        </div>
+        <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 flex justify-between">
+          <span>Inventory Health (Low / Out-of-Stock SKUs)</span>
+          <strong>${inv.low_stock_count} Low / ${inv.out_of_stock_count} OOS</strong>
+        </div>
+      `;
+    }
+
+    function renderSales() {
+      const snap = state.snap;
+      const start = document.getElementById('filter-start').value;
+      const end = document.getElementById('filter-end').value;
+      const cat = document.getElementById('filter-category').value;
+
+      let x = [], yRev = [], yAvg = [], labelAvg = '';
+      if (state.granularity === 'daily') {
+        const dRows = snap.daily_trend.filter(r => (!start || r.order_date.slice(0, 7) >= start) && (!end || r.order_date.slice(0, 7) <= end));
+        x = dRows.map(r => r.order_date);
+        yRev = dRows.map(r => r.daily_revenue);
+        yAvg = dRows.map(r => r.rolling_7d_avg_revenue);
+        labelAvg = '7-Day Rolling Avg';
+      } else if (state.granularity === 'weekly') {
+        const wRows = snap.weekly_trend.filter(r => (!start || r.week_start.slice(0, 7) >= start) && (!end || r.week_start.slice(0, 7) <= end));
+        x = wRows.map(r => r.week_start);
+        yRev = wRows.map(r => r.weekly_revenue);
+        yAvg = wRows.map(r => r.rolling_4w_avg_revenue);
+        labelAvg = '4-Week Rolling Avg';
+      } else {
+        const mRows = snap.monthly_trend.filter(r => (!start || r.year_month >= start) && (!end || r.year_month <= end));
+        x = mRows.map(r => r.year_month);
+        yRev = mRows.map(r => r.monthly_revenue);
+        yAvg = mRows.map(r => r.monthly_profit);
+        labelAvg = 'Monthly Gross Profit';
+      }
+
+      Plotly.newPlot('chart-sales-granularity', [
+        { x, y: yRev, name: 'Revenue', type: 'scatter', mode: 'lines', line: { color: '#6366f1', width: 2 } },
+        { x, y: yAvg, name: labelAvg, type: 'scatter', mode: 'lines', line: { color: '#10b981', width: 2, dash: 'dot' } }
+      ], getPlotLayout(), { responsive: true });
+
+      const cats = snap.category_performance;
+      Plotly.newPlot('chart-sales-category', [
+        { x: cats.map(c => c.category), y: cats.map(c => c.total_revenue), name: 'Revenue', type: 'bar', marker: { color: '#6366f1' } },
+        { x: cats.map(c => c.category), y: cats.map(c => c.total_profit), name: 'Gross Profit', type: 'bar', marker: { color: '#10b981' } }
+      ], getPlotLayout({ barmode: 'group' }), { responsive: true });
+
+      const pms = snap.payment_methods;
+      Plotly.newPlot('chart-sales-payments', [{
+        x: pms.map(p => p.payment_method),
+        y: pms.map(p => p.total_amount_paid),
+        text: pms.map(p => `Fail: ${p.failure_rate_pct}%`),
+        type: 'bar',
+        marker: { color: '#0ea5e9' }
+      }], getPlotLayout(), { responsive: true });
+
+      const q = document.getElementById('sales-product-search').value.toLowerCase().trim();
+      let prods = snap.top_products.filter(p =>
+        (cat === 'All' || p.category === cat) &&
+        (!q || p.product_name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.product_id.toLowerCase().includes(q))
+      );
+      prods.sort((a, b) => {
+        const av = a[state.prodSortKey], bv = b[state.prodSortKey];
+        const cmp = typeof av === 'string' ? av.localeCompare(bv) : (av - bv);
+        return state.prodSortAsc ? cmp : -cmp;
+      });
+      document.getElementById('sales-products-tbody').innerHTML = prods.slice(0, 30).map(p => `
+        <tr class="border-b border-slate-100 dark:border-slate-800/70 hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-2 px-2 font-medium">${p.product_name} <span class="text-slate-400">(${p.product_id})</span></td>
+          <td class="py-2 px-2">${p.category}</td>
+          <td class="py-2 px-2 text-right">${fmtNum(p.total_units_sold)}</td>
+          <td class="py-2 px-2 text-right">${fmtUSD(p.unit_price)}</td>
+          <td class="py-2 px-2 text-right font-semibold">${fmtUSD(p.total_revenue)}</td>
+          <td class="py-2 px-2 text-right text-emerald-600 dark:text-emerald-400">${fmtUSD(p.total_profit)}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" class="py-4 text-center text-slate-400">No matching products found.</td></tr>';
+    }
+
+    function sortProducts(key) {
+      if (state.prodSortKey === key) state.prodSortAsc = !state.prodSortAsc;
+      else { state.prodSortKey = key; state.prodSortAsc = false; }
+      renderSales();
+    }
+
+    document.querySelectorAll('.gran-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.granularity = btn.dataset.granularity;
+        document.querySelectorAll('.gran-btn').forEach(b => {
+          const active = b.dataset.granularity === state.granularity;
+          b.className = `gran-btn px-3 py-1 rounded-md ${active ? 'bg-indigo-600 text-white' : ''}`;
+        });
+        renderSales();
+      });
+    });
+
+    function renderCustomers() {
+      const snap = state.snap;
+      const ca = snap.customer_analytics;
+      const clv = ca.clv_summary;
+      document.getElementById('customer-kpi-grid').innerHTML = [
+        kpiCard('Average CLV', fmtUSD(clv.avg_clv), `Median: ${fmtUSD(clv.median_clv)}`),
+        kpiCard('Repeat Purchase Rate', `${clv.repeat_purchase_rate_pct}%`, `${fmtNum(clv.repeat_customers)} repeat buyers`, 'text-emerald-600 dark:text-emerald-400'),
+        kpiCard('Avg Orders / Customer', clv.avg_orders_per_customer, `Max CLV: ${fmtUSD(clv.max_clv)}`),
+        kpiCard('High Churn Risk', fmtNum(snap.churn_summary.tier_counts.High || 0), `${fmtNum(snap.churn_summary.tier_counts.Medium || 0)} Medium risk`, 'text-amber-600 dark:text-amber-400')
+      ].join('');
+
+      const nvr = ca.new_vs_returning_monthly;
+      Plotly.newPlot('chart-new-returning', [
+        { x: nvr.map(r => r.year_month), y: nvr.map(r => r.new_customers), name: 'New Customers', type: 'bar', marker: { color: '#38bdf8' } },
+        { x: nvr.map(r => r.year_month), y: nvr.map(r => r.returning_customers), name: 'Returning Customers', type: 'bar', marker: { color: '#6366f1' } }
+      ], getPlotLayout({ barmode: 'stack' }), { responsive: true });
+
+      const segs = snap.segments;
+      Plotly.newPlot('chart-customer-segments', [{
+        x: segs.map(s => s.segment_name),
+        y: segs.map(s => s.total_revenue),
+        text: segs.map(s => `${s.customers} buyers | Avg ${fmtUSD(s.avg_monetary)}`),
+        type: 'bar',
+        marker: { color: ['#6366f1', '#10b981', '#f59e0b', '#ec4899'] }
+      }], getPlotLayout(), { responsive: true });
+
+      document.getElementById('retention-tbody').innerHTML = ca.retention_cohorts.map(c => `
+        <tr class="border-b border-slate-100 dark:border-slate-800/70">
+          <td class="py-1.5 px-2 font-medium">${c.cohort_month}</td>
+          <td class="py-1.5 px-2 text-right">${c.cohort_size}</td>
+          <td class="py-1.5 px-2 text-right">${c.retention_rate_pct}%</td>
+          <td class="py-1.5 px-2 text-right">${c.retained_30d_plus}%</td>
+          <td class="py-1.5 px-2 text-right font-semibold">${fmtUSD(c.avg_cohort_clv)}</td>
+        </tr>
+      `).join('');
+
+      const cq = document.getElementById('churn-search').value.toLowerCase().trim();
+      const riskRows = snap.churn_summary.high_risk_customers.filter(c =>
+        !cq || c.customer_id.toLowerCase().includes(cq) || c.region.toLowerCase().includes(cq) || c.loyalty_tier.toLowerCase().includes(cq)
+      );
+      document.getElementById('churn-customers-tbody').innerHTML = riskRows.slice(0, 20).map(c => `
+        <tr class="border-b border-slate-100 dark:border-slate-800/70">
+          <td class="py-1.5 px-2 font-medium">${c.customer_id}</td>
+          <td class="py-1.5 px-2">${c.region} · ${c.loyalty_tier}</td>
+          <td class="py-1.5 px-2 text-right">${c.recency_days}d</td>
+          <td class="py-1.5 px-2 text-right">${fmtUSD(c.monetary)}</td>
+          <td class="py-1.5 px-2 text-right font-semibold text-rose-500">${(c.churn_probability * 100).toFixed(1)}%</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderML() {
+      const snap = state.snap;
+      const fc = snap.forecast_30d;
+      Plotly.newPlot('chart-ml-forecast', [
+        { x: fc.map(r => r.forecast_date), y: fc.map(r => r.upper_95), name: 'Upper 95% CI', type: 'scatter', mode: 'lines', line: { width: 0 }, showlegend: false },
+        { x: fc.map(r => r.forecast_date), y: fc.map(r => r.lower_95), name: '95% Confidence Band', type: 'scatter', mode: 'lines', fill: 'tonexty', fillcolor: 'rgba(99, 102, 241, 0.18)', line: { width: 0 } },
+        { x: fc.map(r => r.forecast_date), y: fc.map(r => r.predicted_revenue), name: 'Predicted Daily Revenue', type: 'scatter', mode: 'lines+markers', line: { color: '#6366f1', width: 2.5 } }
+      ], getPlotLayout(), { responsive: true });
+
+      const bt = snap.forecast_backtest || [];
+      Plotly.newPlot('chart-ml-backtest', [
+        { x: bt.map(r => r.order_date), y: bt.map(r => r.actual_revenue), name: 'Actual Revenue', type: 'scatter', mode: 'lines', line: { color: '#10b981', width: 2 } },
+        { x: bt.map(r => r.order_date), y: bt.map(r => r.predicted_revenue), name: 'Predicted Revenue', type: 'scatter', mode: 'lines', line: { color: '#f59e0b', width: 2, dash: 'dash' } }
+      ], getPlotLayout(), { responsive: true });
+
+      const ml = snap.ml_metrics;
+      const fcRows = Object.entries(ml.forecasting.models).map(([name, m]) => `
+        <tr class="border-b border-slate-100 dark:border-slate-800/70 ${name === ml.forecasting.best_model ? 'font-semibold text-indigo-600 dark:text-indigo-400' : ''}">
+          <td class="py-1.5 px-2">${name}</td>
+          <td class="py-1.5 px-2 text-right">${fmtUSD(m.mae)}</td>
+          <td class="py-1.5 px-2 text-right">${fmtUSD(m.rmse)}</td>
+          <td class="py-1.5 px-2 text-right">${m.mape_pct}%</td>
+          <td class="py-1.5 px-2 text-right">${m.r2}</td>
+        </tr>
+      `).join('');
+
+      const chRows = Object.entries(ml.churn.models).map(([name, m]) => `
+        <tr class="border-b border-slate-100 dark:border-slate-800/70 ${name === ml.churn.best_model ? 'font-semibold text-emerald-600 dark:text-emerald-400' : ''}">
+          <td class="py-1.5 px-2">${name}</td>
+          <td class="py-1.5 px-2 text-right">${(m.accuracy * 100).toFixed(2)}%</td>
+          <td class="py-1.5 px-2 text-right">${m.f1}</td>
+          <td class="py-1.5 px-2 text-right">${m.roc_auc}</td>
+          <td class="py-1.5 px-2 text-right">${m.pr_auc}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('ml-benchmark-tables').innerHTML = `
+        <div>
+          <p class="font-semibold mb-1">Forecasting Models (Best: ${ml.forecasting.best_model})</p>
+          <table class="w-full"><thead><tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500"><th class="py-1 px-2 text-left">Model</th><th class="py-1 px-2 text-right">MAE</th><th class="py-1 px-2 text-right">RMSE</th><th class="py-1 px-2 text-right">MAPE</th><th class="py-1 px-2 text-right">R&sup2;</th></tr></thead><tbody>${fcRows}</tbody></table>
+        </div>
+        <div>
+          <p class="font-semibold mb-1">Churn Classifiers (Best: ${ml.churn.best_model})</p>
+          <table class="w-full"><thead><tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500"><th class="py-1 px-2 text-left">Model</th><th class="py-1 px-2 text-right">Accuracy</th><th class="py-1 px-2 text-right">F1</th><th class="py-1 px-2 text-right">ROC-AUC</th><th class="py-1 px-2 text-right">PR-AUC</th></tr></thead><tbody>${chRows}</tbody></table>
+        </div>
+        <p class="text-slate-500 dark:text-slate-400">RFM K-Means Segmentation: k = ${ml.segmentation.best_k} clusters | Silhouette Score = ${ml.segmentation.best_silhouette}</p>
+      `;
+    }
+
+    function renderInventory() {
+      const inv = state.snap.inventory_analytics;
+      const s = inv.summary;
+      document.getElementById('inventory-kpi-grid').innerHTML = [
+        kpiCard('Total SKUs', fmtNum(s.total_skus), `${fmtNum(s.total_stock_units)} total units`),
+        kpiCard('Inventory Cost Value', fmtUSD(s.total_inventory_cost_value), `Avg supply: ${s.avg_days_of_supply}d`),
+        kpiCard('Low-Stock Alerts', fmtNum(s.low_stock_count), 'Stock <= 60 or <= 30d supply', 'text-amber-600 dark:text-amber-400'),
+        kpiCard('Out-of-Stock SKUs', fmtNum(s.out_of_stock_count), 'Immediate replenishment', s.out_of_stock_count > 0 ? 'text-rose-500' : 'text-emerald-600 dark:text-emerald-400'),
+        kpiCard('Fast vs Slow Movers', `${s.fast_moving_count} / ${s.slow_moving_count}`, 'Top vs bottom velocity tertile', 'text-indigo-600 dark:text-indigo-400')
+      ].join('');
+
+      const cat = document.getElementById('filter-category').value;
+      const statusF = document.getElementById('inv-status-filter').value;
+      const velF = document.getElementById('inv-velocity-filter').value;
+      const q = document.getElementById('inv-search').value.toLowerCase().trim();
+
+      const rows = inv.products.filter(p =>
+        (cat === 'All' || p.category === cat) &&
+        (statusF === 'All' || p.stock_status === statusF) &&
+        (velF === 'All' || p.velocity_tier === velF) &&
+        (!q || p.product_name.toLowerCase().includes(q) || p.product_id.toLowerCase().includes(q) || p.supplier.toLowerCase().includes(q))
+      );
+
+      Plotly.newPlot('chart-inventory-scatter', [{
+        x: rows.map(r => r.stock_qty),
+        y: rows.map(r => r.units_sold_30d),
+        text: rows.map(r => `${r.product_name} (${r.stock_status})`),
+        mode: 'markers',
+        type: 'scatter',
+        marker: {
+          size: 9,
+          color: rows.map(r => r.stock_status === 'Out of Stock' ? '#ef4444' : (r.stock_status === 'Low Stock' ? '#f59e0b' : '#10b981'))
+        }
+      }], getPlotLayout({ xaxis: { title: 'On-Hand Stock Qty' }, yaxis: { title: '30-Day Units Sold' } }), { responsive: true });
+
+      document.getElementById('inventory-tbody').innerHTML = rows.map(p => {
+        const badge = p.stock_status === 'Out of Stock'
+          ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'
+          : (p.stock_status === 'Low Stock' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300');
+        return `
+          <tr class="border-b border-slate-100 dark:border-slate-800/70">
+            <td class="py-1.5 px-2 font-mono">${p.product_id}</td>
+            <td class="py-1.5 px-2 font-medium">${p.product_name}</td>
+            <td class="py-1.5 px-2">${p.category}</td>
+            <td class="py-1.5 px-2 text-right font-semibold">${p.stock_qty}</td>
+            <td class="py-1.5 px-2 text-right">${p.units_sold_30d}</td>
+            <td class="py-1.5 px-2 text-right">${p.days_of_supply}d</td>
+            <td class="py-1.5 px-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${badge}">${p.stock_status}</span></td>
+            <td class="py-1.5 px-2">${p.velocity_tier}</td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="8" class="py-4 text-center text-slate-400">No inventory rows match current filters.</td></tr>';
+    }
+
+    function renderReports() {
+      const rows = getFilteredMonthlyCategory();
+      const rev = rows.reduce((a, r) => a + r.revenue, 0);
+      const profit = rows.reduce((a, r) => a + r.profit, 0);
+      const orders = rows.reduce((a, r) => a + r.order_count, 0);
+      const units = rows.reduce((a, r) => a + r.units_sold, 0);
+
+      document.getElementById('report-summary-cards').innerHTML = [
+        kpiCard('Filtered Revenue', fmtUSD(rev)),
+        kpiCard('Filtered Gross Profit', fmtUSD(profit)),
+        kpiCard('Filtered Orders', fmtNum(orders)),
+        kpiCard('Filtered Units Sold', fmtNum(units))
+      ].join('');
+
+      document.getElementById('reports-tbody').innerHTML = rows.slice(0, 120).map(r => `
+        <tr class="border-b border-slate-100 dark:border-slate-800/70">
+          <td class="py-1.5 px-2 font-medium">${r.year_month}</td>
+          <td class="py-1.5 px-2">${r.category}</td>
+          <td class="py-1.5 px-2 text-right">${fmtNum(r.order_count)}</td>
+          <td class="py-1.5 px-2 text-right">${fmtNum(r.units_sold)}</td>
+          <td class="py-1.5 px-2 text-right font-semibold">${fmtUSD(r.revenue)}</td>
+          <td class="py-1.5 px-2 text-right text-emerald-600 dark:text-emerald-400">${fmtUSD(r.profit)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAll() {
+      if (!state.snap) return;
+      if (state.activeTab === 'overview') renderOverview();
+      else if (state.activeTab === 'sales') renderSales();
+      else if (state.activeTab === 'customers') renderCustomers();
+      else if (state.activeTab === 'ml') renderML();
+      else if (state.activeTab === 'inventory') renderInventory();
+      else if (state.activeTab === 'reports') renderReports();
+    }
+
+    function reportQueryParams() {
+      const params = new URLSearchParams();
+      const s = document.getElementById('filter-start').value;
+      const e = document.getElementById('filter-end').value;
+      const c = document.getElementById('filter-category').value;
+      if (s) params.set('start_month', s);
+      if (e) params.set('end_month', e);
+      if (c && c !== 'All') params.set('category', c);
+      return params.toString();
+    }
+
+    function downloadSalesCsv() {
+      window.location.href = `/api/reports/sales.csv?${reportQueryParams()}`;
+    }
+
+    async function downloadSummaryJson() {
+      try {
+        const res = await fetch(`/api/reports/summary?${reportQueryParams()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ecommerce_analytics_summary.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        alert(`Failed to export summary: ${err.message}`);
+      }
+    }
+
     document.getElementById('churn-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const payload = {
-        recency_days: Number(document.getElementById('inp-recency').value),
-        frequency: Number(document.getElementById('inp-freq').value),
-        monetary: Number(document.getElementById('inp-monetary').value),
-        loyalty_tier: document.getElementById('inp-tier').value
-      };
-      const res = await fetch('/api/ml/predict-churn', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const out = await res.json();
-      document.getElementById('churn-result').innerHTML =
-        `<div class="p-3 rounded-lg bg-slate-950 border border-slate-800">Churn Probability: <strong class="text-white">${(out.churn_probability * 100).toFixed(1)}%</strong> — Risk Tier: <strong class="text-amber-300">${out.churn_risk_tier}</strong></div>`;
+      const resEl = document.getElementById('churn-result');
+      resEl.innerHTML = '<p class="text-slate-400">Scoring...</p>';
+      try {
+        const payload = {
+          recency_days: Number(document.getElementById('inp-recency').value),
+          frequency: Number(document.getElementById('inp-freq').value),
+          monetary: Number(document.getElementById('inp-monetary').value),
+          loyalty_tier: document.getElementById('inp-tier').value,
+          return_cancel_rate: Number(document.getElementById('inp-return').value),
+          avg_delivery_days: Number(document.getElementById('inp-delivery').value)
+        };
+        const res = await fetch('/api/ml/predict-churn', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`API error (${res.status})`);
+        const out = await res.json();
+        const pct = (out.churn_probability * 100).toFixed(1);
+        const conf = ((out.prediction_confidence || 0) * 100).toFixed(1);
+        resEl.innerHTML = `
+          <div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+            <div>Churn Probability: <strong>${pct}%</strong> — Risk Tier: <strong class="text-amber-500">${out.churn_risk_tier}</strong></div>
+            <div class="text-[11px] text-slate-500">Prediction Confidence: ${conf}% (${out.model_name})</div>
+          </div>
+        `;
+      } catch (err) {
+        resEl.innerHTML = `<div class="p-3 rounded-lg bg-rose-50 dark:bg-rose-950 text-rose-600 dark:text-rose-300">Error: ${err.message}</div>`;
+      }
     });
 
     async function askQuick(q) {
@@ -203,26 +966,93 @@
     async function runAssistant() {
       const q = document.getElementById('assistant-input').value.trim();
       if (!q) return;
-      const res = await fetch('/api/assistant/ask', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: q })
-      });
-      const out = await res.json();
-      document.getElementById('assistant-answer').textContent = out.answer.replaceAll('**', '');
-      const tableEl = document.getElementById('assistant-table');
-      if (out.data && out.data.length > 0) {
-        const cols = Object.keys(out.data[0]);
-        const head = cols.map(c => `<th class="px-2 py-1 text-left border-b border-slate-800 text-slate-400">${c}</th>`).join('');
-        const rows = out.data.slice(0, 10).map(r => `<tr>${cols.map(c => `<td class="px-2 py-1 border-b border-slate-900">${r[c]}</td>`).join('')}</tr>`).join('');
-        tableEl.innerHTML = `<table class="w-full text-xs text-slate-300"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
-      } else {
-        tableEl.innerHTML = '';
+      const ansEl = document.getElementById('assistant-answer');
+      const tblEl = document.getElementById('assistant-table');
+      ansEl.textContent = 'Querying warehouse & ML snapshot...';
+      try {
+        const res = await fetch('/api/assistant/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: q })
+        });
+        if (!res.ok) throw new Error(`API returned HTTP ${res.status}`);
+        const out = await res.json();
+        ansEl.textContent = out.answer.replaceAll('**', '');
+        if (out.data && out.data.length > 0) {
+          const cols = Object.keys(out.data[0]);
+          const head = cols.map(c => `<th class="px-2 py-1.5 text-left border-b border-slate-200 dark:border-slate-800 text-slate-500">${c}</th>`).join('');
+          const rows = out.data.slice(0, 15).map(r => `<tr>${cols.map(c => `<td class="px-2 py-1.5 border-b border-slate-100 dark:border-slate-800/60">${r[c]}</td>`).join('')}</tr>`).join('');
+          tblEl.innerHTML = `<table class="w-full text-xs"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+        } else {
+          tblEl.innerHTML = '';
+        }
+      } catch (err) {
+        ansEl.textContent = `Assistant error: ${err.message}`;
+        tblEl.innerHTML = '';
       }
     }
 
     document.getElementById('assistant-btn').addEventListener('click', runAssistant);
-    initDashboard();
+    document.getElementById('assistant-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') runAssistant();
+    });
+
+    ['filter-start', 'filter-end', 'filter-category'].forEach(id =>
+      document.getElementById(id).addEventListener('change', renderAll)
+    );
+    document.getElementById('sales-product-search').addEventListener('input', renderSales);
+    document.getElementById('churn-search').addEventListener('input', renderCustomers);
+    ['inv-status-filter', 'inv-velocity-filter', 'inv-search'].forEach(id =>
+      document.getElementById(id).addEventListener('input', renderInventory)
+    );
+    document.getElementById('filter-reset').addEventListener('click', () => {
+      if (!state.snap) return;
+      const m = state.snap.monthly_trend;
+      document.getElementById('filter-start').value = m[0].year_month;
+      document.getElementById('filter-end').value = m[m.length - 1].year_month;
+      document.getElementById('filter-category').value = 'All';
+      renderAll();
+    });
+
+    async function loadAllData() {
+      const loadingEl = document.getElementById('loading-state');
+      const contentEl = document.getElementById('app-content');
+      const errEl = document.getElementById('error-banner');
+      const pill = document.getElementById('api-pill');
+      errEl.classList.add('hidden');
+      loadingEl.classList.remove('hidden');
+
+      try {
+        const [healthRes, snapRes] = await Promise.all([fetch('/api/health'), fetch('/api/snapshot')]);
+        if (!healthRes.ok || !snapRes.ok) throw new Error(`HTTP ${snapRes.status}`);
+        const snap = await snapRes.json();
+        state.snap = snap;
+
+        const m = snap.monthly_trend;
+        document.getElementById('filter-start').value = m[0].year_month;
+        document.getElementById('filter-end').value = m[m.length - 1].year_month;
+
+        const catSel = document.getElementById('filter-category');
+        catSel.innerHTML = '<option value="All">All Categories</option>' +
+          snap.category_performance.map(c => `<option value="${c.category}">${c.category}</option>`).join('');
+
+        pill.textContent = 'Connected';
+        pill.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-medium';
+        loadingEl.classList.add('hidden');
+        contentEl.classList.remove('hidden');
+        renderAll();
+      } catch (err) {
+        loadingEl.classList.add('hidden');
+        errEl.classList.remove('hidden');
+        document.getElementById('error-text').textContent = `Failed to load platform data: ${err.message}`;
+        pill.textContent = 'Offline';
+        pill.className = 'px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-medium';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('pulsebi_theme');
+    applyTheme(savedTheme !== 'light');
+    loadAllData();
   </script>
 </body>
 </html>

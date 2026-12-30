@@ -117,6 +117,7 @@ class LocalWarehouseRunner:
                 "unit_price",
                 "unit_margin",
                 "unit_margin_pct",
+                "stock_qty",
             ]
         ].copy()
         dim_product.insert(0, "product_key", range(1, len(dim_product) + 1))
